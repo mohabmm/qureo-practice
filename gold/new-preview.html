@@ -997,7 +997,7 @@ const note=()=>`<div>${view==='shop'&&s.op==='sell'?maker().replace('class="f"',
 const cell=v=>{let d=lat(v).replace(/\D/g,'').replace(/^00/,'');if(/^01\d{9}$/.test(d))d='2'+d;return /^201[0125]\d{8}$/.test(d)?d:''};
 let SENT='';
 const SHEET=window.BARWA_ENDPOINT||'',MAIL=window.BARWA_MAIL||'';
-const HOOK={can:()=>true,tag:()=>/[?&]probe=1(&|$)/.test(location.search)?'تجربة · ':'',src:()=>'لينك التجربة',ok:()=>{},mail:()=>{}};
+const HOOK={can:()=>true,tag:()=>'تجربة · ',src:()=>'لينك التجربة',ok:()=>{},mail:()=>{}};
 const WAB='<a class="btn o" id="wa" target="_blank" rel="noopener" style="width:100%;margin-top:14px">لو مستعجل، ابعتلنا على واتساب</a>';
 const askb=()=>SENT==='ok'?'<p class="res good" role="status">وصلنا طلبك، هنكلمك.</p>'+WAB:(SENT==='fail'?'<p class="res" role="alert">ما قدرناش نبعت طلبك دلوقتي. بياناتك زي ما هي، جرّب تاني أو ابعتلنا على واتساب.</p>':'')+`<button class="btn${SENT==='ing'?' wait':''}" id="send" type="button" style="width:100%;margin-top:14px"${SENT==='ing'?' disabled':''}>ابعت طلبك</button>`+(SENT==='fail'?WAB:'');
 const askSet=x=>{SENT=x;const b=$('askb');if(b){b.innerHTML=askb();live();translate()}};
@@ -1010,7 +1010,7 @@ function sendAsk(){if(SENT==='ing'||SENT==='ok'||!out())return;const no=lack();i
  const done=ok=>{if(SENT!=='ing')return;if(ok)HOOK.ok(sale);askSet(ok?'ok':'fail')};
  const sheet=SHEET?fetch(SHEET,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({kind:'lead',stage:'حاسبة الدهب - عايز يشتري',name:tag+what+': '+nm+'، '+ar,role:'طالب',phone:ph,parent:'',gov:gov,email:'',score:null,src:'حاسبة الدهب',vid:'goldbuyintent',consent:true,flag:tag+'المنطقة: '+ar+'، '+gov+' · '+what+' · جاي من: '+src})}).then(()=>true,()=>false):Promise.resolve(false);
  if(!MAIL){sheet.then(done);return}
- let fin=false;const c=window.AbortController?new AbortController():null,end=ok=>{if(fin)return;fin=true;clearTimeout(t);HOOK.mail(ok);done(ok)},t=setTimeout(()=>{try{if(c)c.abort()}catch{}end(false)},20000);
+ let fin=false;const c=window.AbortController?new AbortController():null,end=ok=>{if(fin)return;fin=true;clearTimeout(t);HOOK.mail(ok);if(ok)done(true);else sheet.then(done)},t=setTimeout(()=>{try{if(c)c.abort()}catch{}end(false)},20000);
  fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:c?c.signal:undefined,body:JSON.stringify({_subject:tag+'حاسبة الدهب - '+what+': '+ar,'الاسم':nm,'المحافظة':gov,'المنطقة':ar,'الموبايل':ph,'الطلب':what,'الرسالة':msg,'جاي منين':src,_template:'table',_captcha:'false'})})
   .then(r=>r.json().then(j=>end(r.ok&&String(j.success)==='true'))).catch(()=>end(false))}
 const lack=()=>!s.city?['#city','اختار المحافظة.']:!s.area.trim()?['#area','اكتب منطقتك.']:!s.name.trim()?['#name','اكتب اسمك.']:!cell(s.uphone)?['#uphone','اكتب رقم موبايل مصري: 11 رقم ويبدأ بـ 010 أو 011 أو 012 أو 015.']:null;

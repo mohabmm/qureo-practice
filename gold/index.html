@@ -1529,7 +1529,7 @@ $("buyForm").addEventListener("submit", function(e){
   bBusy = true; sendBtn.disabled = true; h.textContent = T("بنبعت طلبك…"); h.className = "hint";
   if (!MAIL) { sheetP.then(function(ok){ if (ok) sent(); else failed(); }); return; }
   var fin = false, ctl = window.AbortController ? new AbortController() : null;
-  var end = function(ok){ if (fin) return; fin = true; clearTimeout(tm); bump(ok ? "buy_mail_ok" : "buy_mail_fail"); if (ok) sent(); else failed(); };
+  var end = function(ok){ if (fin) return; fin = true; clearTimeout(tm); bump(ok ? "buy_mail_ok" : "buy_mail_fail"); if (ok) sent(); else sheetP.then(function(sv){ if (sv) sent(); else failed(); }); };
   var tm = setTimeout(function(){ try{ if (ctl) ctl.abort(); }catch(e2){} end(false); }, 20000);
   fetch("https://formsubmit.co/ajax/" + MAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, signal: ctl ? ctl.signal : undefined,
     body: JSON.stringify({_subject: tag + "حاسبة الدهب - عايز يشتري: " + area, "المنطقة":area, "الموبايل":p || "ما سابش رقم", "الحساب":what, "جاي منين":bSrc, _template:"table", _captcha:"false"})})
