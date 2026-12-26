@@ -966,7 +966,7 @@ function info(){
  $('usd').textContent=`دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. دلوقتي ${gap<0?'أقل':'أعلى'} من البنك بـ ${Math.abs(gap).toFixed(2)} جنيه (${(Math.abs(gap)/USD.bank*100).toFixed(1)}%).`;
  $('when').textContent=own()?'الحسابات كلها ماشية على السعر اللي كتبته.':WHEN();
  const k=(p,n)=>Math.floor(p*n/24);
- $('rows').innerHTML=[['عيار 24',ps,pb],['عيار 21',p21(),b21()],['عيار 18',k(ps,18),k(pb,18)],['عيار 14',k(ps,14),k(pb,14)],['جنيه دهب',p21()*8,b21()*8]].map(([n,a,b],i)=>`<tr class="${i===1?'lead':''}"><th>${n}</th><td>${fmt(a)}</td><td>${fmt(b)}</td></tr>`).join('');
+ $('rows').innerHTML=[['عيار 24',ps,pb],['عيار 21',p21(),b21()],['عيار 18',!own()&&LIVE&&LIVE.k18&&LIVE.k18.sell>1000?LIVE.k18.sell:k(ps,18),!own()&&LIVE&&LIVE.k18&&LIVE.k18.buy>1000?LIVE.k18.buy:k(pb,18)],['عيار 14',k(ps,14),k(pb,14)],['جنيه دهب',p21()*8,b21()*8]].map(([n,a,b],i)=>`<tr class="${i===1?'lead':''}"><th>${n}</th><td>${fmt(a)}</td><td>${fmt(b)}</td></tr>`).join('');
  $('bnote').textContent=`بمصنعية ودمغة ${fmt(fee,2)} جنيه للجرام في كل الأوزان. الأوزان الصغيرة غالبًا مصنعيتها أعلى.`;
  $('bf').innerHTML=facts([1,2.5,5,10,20,31.1,50,100].map(w=>[w===31.1?'أونصة (31.1 جرام)':w+' جرام',fmt(w*(ps+fee))+' جنيه']));
  const gold=(num(s.z24)+num(s.z21)*21/24+num(s.z18)*18/24)*pb,net=gold+num(s.zcash)+num(s.ztrade)+num(s.zowed)-num(s.zdebt),nis=85*pb;
