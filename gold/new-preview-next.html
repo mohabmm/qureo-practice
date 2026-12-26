@@ -854,7 +854,7 @@ const DAYTXT=()=>{const m=LIVE&&LIVE.srcTime&&LIVE.srcTime.match(/(\d{1,2}) ([^\
 const ENW={'السبت':'Saturday','الأحد':'Sunday','الاثنين':'Monday','الإثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December','مساءً':'PM','مساء':'PM','صباحًا':'AM','صباحا':'AM'};
 const ent=t=>t.replace(/،/g,',').replace(/[\u0600-\u06FF]+/g,w=>ENW[w]??w);
 const reg=(a,e)=>{const k=a.replace(NUM,'#');if(!AR.test(e))EN[k]=e;return a};
-const WHEN=()=>{const t=LIVE&&LIVE.srcTime?LIVE.srcTime:DAYTXT();return reg('سعر الشراء والبيع والدولار آخر تحديث '+t+'. لو معاك سعر أحدث اكتبه.','Buying, selling and dollar prices last updated '+ent(t)+'. If enter a newer one if you have it.')};
+const WHEN=()=>{const t=LIVE&&LIVE.srcTime?LIVE.srcTime:DAYTXT();return reg('سعر الشراء والبيع والدولار آخر تحديث '+t+'. لو معاك سعر أحدث اكتبه.','Buying, selling and dollar prices last updated '+ent(t)+'. If you have a newer price, enter it.')};
 const HINT=()=>reg('سبايك عيار 24 بالمصنعية، بسعر '+DAYTXT()+'.','24K bars, making charge included, at the '+ent(DAYTXT())+' price.');
 let NEAR=false;
 (function(){try{const q=new URLSearchParams(location.search),g=q.get('geo');if(q.get('shop')==='1')sessionStorage.setItem('gold_shop','1');
