@@ -908,7 +908,7 @@ const W=(k,v)=>document.querySelectorAll('[data-w='+k+']').forEach(e=>{if(WSIG[k
 function wel(){const d=change(),a=Math.abs(d),dn=d<0,B=document.querySelector('.wban'),G=document.querySelector('.wbadge'),c=CALC?calcOf(CALC):null,has=!!c&&c.g>0,sig=[d,has].join();
  if(wel.sig!==sig){wel.sig=sig;B.hidden=G.hidden=!d;let x='';try{x=sessionStorage.getItem('gold_wx')||''}catch{}$('wx').checked=!!d&&x==='1';
   if(d){const t=(dn?'نزل ':'زاد ')+fmt(a)+' جنيه',b=B.querySelector('b');b.textContent=t;b.className=dn?'wdown':'wupc';B.querySelector('.go').hidden=!has;
-   G.className='wbadge'+(dn?' wdown':'');G.setAttribute('aria-label','الجرام '+t+(has?'، شوف حسبتك':''));if(has)G.setAttribute('for','wopen');else G.removeAttribute('for');G.style.cursor=has?'':'default';
+   G.className='wbadge'+(dn?' wdown':'');G.setAttribute('aria-label','الجرام '+t+(has?'، شوف حسبتك':''));if(has)G.setAttribute('for','wopen');else G.removeAttribute('for');G.style.cursor=has?'':'default';G.style.color=dn?'#fff':'';
    G.innerHTML=`<svg class="wtri" viewBox="0 0 10 10" aria-hidden="true"><path d="${dn?'M5 9 1 2h8z':'M5 1 9 8H1z'}"/></svg>${fmt(a)}`}}
  if(!has){$('wopen').checked=false;return}
  const p=num(s.ps),f=num(s.fee),o={bud:fmt(CALC),g:fmt(c.g,2)+' جرام',it:c.it.map(([z,n])=>name(z)+(n>1?' × '+n:'')).join(' + '),cost:fmt(c.cost),left:fmt(CALC-Math.round(c.cost)),ps:fmt(p)+' جنيه',fee:fmt(f,2)+' للجرام',mul:fmt(c.g,2)+' جرام × '+fmt(p+f,2),tot:fmt(c.cost)+' جنيه'};
