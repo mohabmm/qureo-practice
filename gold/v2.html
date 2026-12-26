@@ -973,7 +973,7 @@ function a2Done(){ once("a2hs_ok", LS); LS.setItem("gold_a2hs","1"); }
 function linkHit(a){
   var o = out(), S = o ? null : SHOPS[s.shop], w = s.op === "sell" ? "sell" : "buy";
   if (a.id === "wa") {
-    if (o) { if (!buySent) { buySent = true; bump("buy_send"); if (s.op === "sell") bump("buy_send_own"); } if (!phoneSent) { phoneSent = true; bump("buy_send_phone"); } }
+    if (o) { if (!buySent) { buySent = true; bump("buy_send"); if (s.op === "sell") bump("buy_send_own"); } if (cell(s.uphone) && !phoneSent) { phoneSent = true; bump("buy_send_phone"); } }
     else { bump("shop_wa"); once("shop_wa_dev", LS); bump("shop_wa_" + w); bump("shop_wa_" + S[4]); once("shop_wa_dev_" + S[4], LS); }
   } else if (a.id === "map") {
     if (o) bump("v2_ask_map");

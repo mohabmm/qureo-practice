@@ -1,6 +1,6 @@
 // بوابة ألعاب المناهج على Vercel: من غير كود شغال على الجهاز ده، اللعبة بتحوّل لصفحة الكود
 // المفتاح: النسخة اللي بتظهر للناس على eldahab.org. السطرين دول بس هم اللي بيتغيروا.
-const GOLD_HOME = "/gold/index.html"; // الموبايل. V1. For V2: "/gold/v2.html"
+const GOLD_HOME = "/gold/v2.html"; // الموبايل. V2. For V1: "/gold/index.html"
 const GOLD_DESKTOP = "/gold/index.html"; // الكمبيوتر والتابلت. V1 لحد ما شكل الكمبيوتر الجديد يجهز
 const GOLD_V1 = "/gold/index.html";
 
@@ -23,7 +23,7 @@ function goldHome(request) {
   const to = u.searchParams.has("v1") ? GOLD_V1 : (GOLD_HOME === GOLD_DESKTOP || isPhone(request) ? GOLD_HOME : GOLD_DESKTOP);
   if (old && to === GOLD_V1) return undefined; // العنوان القديم والمطلوب النسخة الأولى: الملف نفسه زي ما هو
   u.pathname = to;
-  return new Response(null, { headers: { "x-middleware-rewrite": u.toString() } });
+  return new Response(null, { headers: { "x-middleware-rewrite": u.toString(), "Vary": "User-Agent" } });
 }
 
 const enc = new TextEncoder();
