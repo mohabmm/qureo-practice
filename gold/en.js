@@ -785,4 +785,7 @@ window.GOLD_EN = {
 " جرام دهب صافي ويوصل له.</p>": " more grams of pure gold to reach it.</p>",
 "دهبك بالوزن الصافي": "Your gold in pure weight",
 " جرام من 85": " g of 85",
+"لو مستعجل، ابعتلنا على واتساب": "In a hurry? Message us on WhatsApp",
+"ما قدرناش نبعت طلبك دلوقتي. بياناتك زي ما هي، جرّب تاني أو ابعتلنا على واتساب.": "We couldn't send your request right now. Your details are still here. Try again or message us on WhatsApp.",
+"بنبعت طلبك…": "Sending your request…",
 };

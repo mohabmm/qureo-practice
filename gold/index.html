@@ -3,7 +3,7 @@
 <head>
 <script>
 // اللغة: العربي هو الأساسي. لو الزائر اختار English بنحمّل ملف الترجمة قبل الصفحة
-(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=19"><\/script>');}}catch(e){}})();
+(function(){try{var q=new URLSearchParams(location.search).get("lang"),l=localStorage.getItem("gold_lang");if(q==="en"||q==="ar"){l=q;localStorage.setItem("gold_lang",q);}if(l==="en"){var h=document.documentElement;h.lang="en";h.dir="ltr";document.write('<script src="/gold/en.js?v=20"><\/script>');}}catch(e){}})();
 </script>
 <script>
 // نسخة GitHub بتحوّل لـ Vercel، لأن السعر الحي شغال على Vercel بس
@@ -708,6 +708,7 @@ html[dir=ltr] .ownmore .lines td:last-child{text-align:right}
     <p class="hint" id="bHint"></p>
     <p class="small" style="margin:0">من غير أي التزام. إحنا مش بنبيع دهب ولا بنحجز سعر.</p>
     <button class="btn" type="submit" id="bSend">ابعتلي على الواتساب</button>
+    <div class="hide" id="bFail"></div>
    </form>
    <p class="note good hide" id="bDone"></p>
    <div class="shopbox shoptop hide" id="bShops" role="region" aria-label="محلات دهب في الرحاب" style="margin-top:12px"></div>
@@ -1422,7 +1423,7 @@ function phoneOk(p){ return /^01[0125]\d{8}$/.test(p); }
 function cleanPhone(v){ return String(v||"").replace(/[٠-٩]/g,function(d){return AR.indexOf(d)}).replace(/\D/g,"").replace(/^20(?=1)/,"0").replace(/^(?=1[0125]\d{8}$)/,"0"); }
 
 /* ===== عايز تشتري؟ ===== */
-var buySent = false; var bNudged = false;
+var buySent = false; var bNudged = false; var bBusy = false;
 var bSrc = SRC || "-";
 document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest(".shwa") : null; if (!a) return; var x = shopById(a.getAttribute("data-s")); if (!x || !x.wa) { e.preventDefault(); return; } var w0 = a.getAttribute("data-w"), w = w0 === "sell" || w0 === "top" || w0 === "area" || w0 === "near" ? w0 : "buy"; a.href = shopWaHref(w, x); bump("shop_wa"); once("shop_wa_dev", LS); bump("shop_wa_" + w); bump("shop_wa_" + x.id); once("shop_wa_dev_" + x.id, LS); });
 document.addEventListener("click", function(e){ var b = e.target.closest ? e.target.closest(".shmore") : null; if (!b) return; var r = b.nextElementSibling; if (!r) return; var open = r.classList.toggle("hide") === false; b.setAttribute("aria-expanded", open ? "true" : "false"); var ar = b.querySelector("span"); if (ar) ar.textContent = open ? "▴" : "▾"; if (open) once("shop_top_more"); });
@@ -1494,30 +1495,47 @@ $("buyForm").addEventListener("submit", function(e){
   if (raw && !phoneOk(p)) { h.textContent = T("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي"); h.className = "hint err"; try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw && !bNudged) { bNudged = true; h.textContent = T("رقمك هو اللي هنبعتلك عليه السعر واسم المحل. اكتبه، أو دوس «ابعت من غير رقم»."); h.className = "hint nudge"; $("bSend").textContent = T("ابعت من غير رقم"); $("bSend").classList.add("sec"); try{$("bPhone").focus()}catch(e2){} return; }
   if (!raw) p = "";
+  if (bBusy) return;
   if (!buySent) { bump("buy_send"); areaHit(area); if (MODE === "own") bump("buy_send_own"); } if (p && !window.gPhoneSent) { window.gPhoneSent = true; bump("buy_send_phone"); } buySent = true;
   var a = MODE !== "own" && last && !last.none ? last : null;
   var what = a ? (T("حسب ") + fmt(a.amount) + T(" جنيه = ") + g1(a.g) + T(" جرام")) : (MODE === "own" ? T("من صفحة سبايكه") : "-");
   var tag = (PROBE ? T("تجربة · ") : "");
+  var sheetP = Promise.resolve(false);
   if (SHEET && window.fetch && (!ME || PROBE)) {
-    fetch(SHEET, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
+    sheetP = fetch(SHEET, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
       body: JSON.stringify({kind:"lead", stage:T("حاسبة الدهب - عايز يشتري"), name: tag + T("عايز يشتري: ") + area, role:T("طالب"), phone:p, parent:"", gov:"", email:"", score:null, src:T("حاسبة الدهب"), vid:"goldbuyintent", consent:true,
-        flag: tag + T("المنطقة: ") + area + " · " + what + T(" · جاي من: ") + bSrc + (p ? "" : T(" · من غير رقم"))})}).catch(function(){});
+        flag: tag + T("المنطقة: ") + area + " · " + what + T(" · جاي من: ") + bSrc + (p ? "" : T(" · من غير رقم"))})}).then(function(){ return true; }, function(){ return false; });
   }
-  if (MAIL && window.fetch && (!ME || PROBE)) {
-    fetch("https://formsubmit.co/ajax/" + MAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
-      body: JSON.stringify({_subject: tag + "حاسبة الدهب - عايز يشتري: " + area, "المنطقة":area, "الموبايل":p || "ما سابش رقم", "الحساب":what, "جاي منين":bSrc, _template:"table", _captcha:"false"})})
-      .then(function(r){ return r.json().then(function(j){ bump(r.ok && String(j.success)==="true" ? "buy_mail_ok" : "buy_mail_fail"); }); }, function(){ bump("buy_mail_fail"); });
-  }
+  // رسالة واتساب جاهزة لصاحب الموقع، من غير أي مبالغ
+  var waHref = "https://wa.me/201156039209?text=" + encodeURIComponent("السلام عليكم،\nأنا من " + area + ".\nمحتاج أعرف أقرب محل دهب ليا." + (p ? "\nرقمي: " + p : ""));
+  var waBtn = function(k){ return '<a class="btn wa" data-bwa="' + k + '" href="' + esc(waHref) + '" target="_blank" rel="noopener" style="text-decoration:none;margin-top:10px">' + WAICO + T("لو مستعجل، ابعتلنا على واتساب") + '</a>'; };
+  var sendBtn = $("bSend"), failBox = $("bFail");
+  var failed = function(){ bBusy = false; sendBtn.disabled = false; h.textContent = T("ما قدرناش نبعت طلبك دلوقتي. بياناتك زي ما هي، جرّب تاني أو ابعتلنا على واتساب."); h.className = "hint err"; failBox.innerHTML = waBtn("fail"); failBox.classList.remove("hide"); };
+  var sent = function(){
+  bBusy = false; sendBtn.disabled = false; h.textContent = ""; h.className = "hint"; failBox.innerHTML = ""; failBox.classList.add("hide");
   $("buyForm").classList.add("hide");
   var d = $("bDone"); d.classList.remove("hide");
   d.textContent = p ? T("تمام، وصلنا طلبك. هنبعتلك على الواتساب سعر النهارده، ولو نعرف محل كويس قريب من ") + area + T(" هنقولك عليه.")
     : T("تمام، وصلنا إنك في ") + area + T(". لو عايز نرد عليك، اضغط تاني وسيب رقمك.");
-  d.innerHTML = d.textContent.replace(/</g,"&lt;") + T('<br><br><b>قبل ما تشتري:</b><br>• اتأكد إن السبيكة في غلافها المقفول ومعاها فاتورة.<br>• اسأل المحل هيشتريها منك تاني بكام، وهيرجعلك كام من المصنعية.<br>• قارن سعر الجرام اللي في المحل بالسعر اللي فوق.');
+  d.innerHTML = d.textContent.replace(/</g,"&lt;") + T('<br><br><b>قبل ما تشتري:</b><br>• اتأكد إن السبيكة في غلافها المقفول ومعاها فاتورة.<br>• اسأل المحل هيشتريها منك تاني بكام، وهيرجعلك كام من المصنعية.<br>• قارن سعر الجرام اللي في المحل بالسعر اللي فوق.') + waBtn("ok");
   if (!p) { $("buyGo").textContent = T("سيب رقمك ونرد عليك"); $("buyGo").classList.remove("hide"); }
   // محلات الرحاب بتظهر بس للي كتب إن منطقته الرحاب (اللي برا الرحاب ما يشوفش أي حاجة عنها)
   if (!SHOP && /رحاب|تجمع|مدينتي|قاهره الجديده|rehab|rihab|tagam|madinaty|new ?cairo|settlement/i.test(area.replace(/ى/g,"ي").replace(/ة/g,"ه")) && $("bShops").classList.contains("hide")) { if (showNear("area")) { nearDone = true; nearLabel(); } }
   LS.setItem("gold_buy","1");
+  };
+  // الطلب بيتبعت للجدول والإيميل. رسالة «وصلنا طلبك» بتظهر بس لما السيرفر يأكد
+  if (ME && !PROBE) { sent(); return; }
+  if (!window.fetch || !(SHEET || MAIL)) { failed(); return; }
+  bBusy = true; sendBtn.disabled = true; h.textContent = T("بنبعت طلبك…"); h.className = "hint";
+  if (!MAIL) { sheetP.then(function(ok){ if (ok) sent(); else failed(); }); return; }
+  var fin = false, ctl = window.AbortController ? new AbortController() : null;
+  var end = function(ok){ if (fin) return; fin = true; clearTimeout(tm); bump(ok ? "buy_mail_ok" : "buy_mail_fail"); if (ok) sent(); else failed(); };
+  var tm = setTimeout(function(){ try{ if (ctl) ctl.abort(); }catch(e2){} end(false); }, 20000);
+  fetch("https://formsubmit.co/ajax/" + MAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, signal: ctl ? ctl.signal : undefined,
+    body: JSON.stringify({_subject: tag + "حاسبة الدهب - عايز يشتري: " + area, "المنطقة":area, "الموبايل":p || "ما سابش رقم", "الحساب":what, "جاي منين":bSrc, _template:"table", _captcha:"false"})})
+    .then(function(r){ return r.json().then(function(j){ end(r.ok && String(j.success)==="true"); }); }).catch(function(){ end(false); });
 });
+document.addEventListener("click", function(e){ var a = e.target.closest ? e.target.closest("[data-bwa]") : null; if (a) bump(a.getAttribute("data-bwa") === "ok" ? "v2_ask_wa" : "v2_ask_wa_fail"); });
 
 /* ===== الأوضاع: أشتري / عندي سبايك ===== */
 function setMode(m, quiet){
