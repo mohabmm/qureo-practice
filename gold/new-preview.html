@@ -2,8 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>عيار دليل الذهب</title>
+<title>Eldahab.org دليل الدهب</title>
 <meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/gold/manifest-eldahab.webmanifest">
 <script>(function(){try{var w=+new URLSearchParams(location.search).get("w");if(w>=280&&w<=480){var d=document.documentElement;d.style.width=w+"px";d.style.margin="0 auto";d.style.overflowX="hidden";d.style.boxShadow="0 0 0 1px #ccc";}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
@@ -32,6 +33,7 @@ svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .wrap{max-width:1290px;margin:auto;padding:0 max(16px,3vw)}
 header{display:flex;justify-content:space-between;align-items:center;padding-block:14px}
 .logo{display:flex;align-items:center;gap:10px;font-size:calc(25px*var(--z));font-weight:700;color:var(--ink);text-decoration:none;line-height:1.4;min-height:44px}
+.logo svg{flex:none}.logo bdi{white-space:nowrap}
 .logo svg{width:38px;height:27px;stroke:none}
 .link{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--main);font-weight:600;text-decoration:none;text-align:start;border:0;background:none;padding:0 6px}
 .link:hover{text-decoration:underline;text-underline-offset:6px}
@@ -122,28 +124,6 @@ td,tbody th{border-top:1px solid #d9c48f;padding:12px 0}
 tbody th{color:var(--ink)}td{font-size:calc(18px*var(--z))}
 .lead td,.lead th{font-weight:700}
 
-@media(min-width:620px){
- body{font-size:calc(18px*var(--z))}h1{font-size:calc(clamp(33px,4.2vw,50px)*var(--z))}h2{font-size:calc(clamp(22px,2.3vw,29px)*var(--z))}
- header{padding-block:26px 20px}.logo{font-size:calc(33px*var(--z))}.logo svg{width:46px;height:32px}
- .steps{align-items:center;gap:14px;width:100%;max-width:860px;margin:26px auto 32px;font-size:calc(16px*var(--z))}
- .steps li{flex-direction:row;gap:14px;white-space:nowrap;flex:none}.steps li+li{flex:1}
- .steps li+li::before{position:static;flex:1;width:auto;min-width:14px}
- .steps i{width:46px;height:46px}
- .card{padding:34px 30px;border-radius:28px}
- .opts{grid-template-columns:repeat(7,1fr)}.opts.four{grid-template-columns:repeat(4,1fr)}
- .line{grid-template-columns:minmax(0,1fr) minmax(0,290px);align-items:center;gap:20px}
- .acts{position:static;grid-template-columns:150px 340px;justify-content:center;gap:14px;padding:0;margin-top:26px}
- .acts .btn{min-height:64px}
- .total{font-size:calc(clamp(46px,5.6vw,68px)*var(--z))}
- dialog{margin:auto;width:560px;border-radius:24px;padding:28px}
-}
-@media(min-width:860px){
- .card.split{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);padding:46px clamp(30px,4vw,54px)}
- .main{padding-inline-end:clamp(26px,4vw,54px);border-inline-end:1px solid var(--line)}
- .side{padding:0;padding-inline-start:clamp(26px,4vw,54px);margin:0;border:0;justify-content:center}
- .side img{width:min(100%,250px)}
- footer{display:flex;justify-content:space-between;align-items:center;gap:8px 32px;flex-wrap:wrap}footer nav{margin:0}
-}
 
 .opts button[aria-pressed=true] .hint{color:var(--onsoft)}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:calc(20px*var(--z));font-weight:700}.sum .soft{font-size:calc(15px*var(--z));padding:6px 18px;flex:none}
@@ -160,7 +140,7 @@ tbody th{color:var(--ink)}td{font-size:calc(18px*var(--z))}
 .fee .more{border:0;margin:0;padding:0}.fee .more summary{justify-content:flex-start}
 .call{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;min-height:58px;padding-block:6px;padding-inline:16px 8px;border-radius:14px;background:var(--tint);color:var(--ink);text-decoration:none;font-size:calc(20px*var(--z));font-weight:700}
 .call i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--main);color:var(--on)}
-@media(min-width:620px){.opts.kinds{grid-template-columns:repeat(3,1fr)}.opts.kinds button{flex-direction:column;text-align:center;padding:18px 12px}.draw{width:150px}}
+
 .down small{color:var(--bad)}.up small{color:var(--good)}.down small,.up small{display:block;font-size:calc(15px*var(--z));text-align:end}
 /* landing page */
 .price{background:var(--tint);text-align:center}.price .lead2{margin-inline:auto}
@@ -214,21 +194,7 @@ tbody th{color:var(--ink)}td{font-size:calc(18px*var(--z))}
 #qa [open] summary::after{content:"−"}#qa details p{padding-bottom:18px;max-width:64ch}
 .src{margin-top:22px}.src a{color:var(--main)}
 .at-land footer{margin-top:0}.at-land footer [data-d=faq],.at-land footer [data-d=src]{display:none}
-@media(max-width:619px){.narrow .btn{width:100%}}
-@media(min-width:860px){
- #lprice{font-size:calc(32px*var(--z));padding:20px 54px}#lprice small{font-size:calc(19px*var(--z))}
- .hero{padding:28px max(4vw,calc((100vw - 1240px)/2)) 16px;min-height:min(100svh,900px)}
- .hero .logo{font-size:calc(44px*var(--z))}.hero .logo svg{width:62px;height:42px}
- .intro{align-items:center;padding-top:24px}
- .hero h1{font-size:calc(clamp(42px,4.6vw,64px)*var(--z))}.hero .intro>div:first-child>p{font-size:calc(20px*var(--z));margin-top:12px}
- .box{width:100%;max-width:520px;padding:28px 30px;border-radius:28px}
- .band{padding:84px 0}
- .karats{grid-template-columns:repeat(3,1fr);gap:44px;margin-top:38px}
- .split2{grid-template-columns:1fr 1fr;gap:70px;align-items:center}
- .desk{zoom:1.35}
- .secrets{grid-template-columns:1fr 1fr;gap:40px 70px}
- .fees div{grid-template-columns:190px minmax(0,1fr) 110px;align-items:center}.fees i{grid-column:auto}
-}
+.narrow .btn{width:100%}
 /* quick answer, saved bars, nearest-shop request */
 #quick{margin-top:14px;padding:10px 16px;border-radius:16px;background:var(--tint);line-height:1.65}#quick strong{display:block;font-size:calc(27px*var(--z));line-height:1.45}
 .box .link{width:100%;justify-content:center;margin-top:8px}#lact.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(140px*var(--z)),1fr));gap:10px;margin-top:14px}#lact.pairs .btn{margin:0;padding-inline:8px;font-size:calc(16px*var(--z))}#lmore{font-size:calc(15.5px*var(--z));margin-top:6px;text-decoration:underline;text-underline-offset:6px}
@@ -247,7 +213,7 @@ tbody th{color:var(--ink)}td{font-size:calc(18px*var(--z))}
 .switch i{flex:none;width:52px;height:30px;border-radius:15px;background:var(--bar);position:relative}
 .switch i::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006}
 .switch[aria-checked=true] i{background:var(--main)}.switch[aria-checked=true] i::after{inset-inline-start:26px}
-@media(max-width:619px){.opts:not(.pair,.list,.kinds,.three){grid-template-columns:repeat(auto-fit,minmax(calc(60px*var(--z)),1fr))}.logo,.hero .logo{font-size:min(calc(29px*var(--z)),30px);gap:8px}}
+.opts:not(.pair,.list,.kinds,.three){grid-template-columns:repeat(auto-fit,minmax(calc(60px*var(--z)),1fr))}.logo,.hero .logo{font-size:min(calc(22px*var(--z)),calc(8.6vw - 12px));gap:.35em}.logo svg,.hero .logo svg{width:1.55em;height:1.05em}
 .opts.three{grid-template-columns:repeat(3,1fr)}.opts.three button{padding:6px 2px}
 [dir=ltr] .arr{transform:scaleX(-1)}
 #uphone{text-align:right}[dir=ltr] #uphone{text-align:left}
@@ -259,24 +225,103 @@ tbody th{color:var(--ink)}td{font-size:calc(18px*var(--z))}
 [data-theme=dark] .calc,[data-theme=dark] .scale .body{outline:1px solid #7a6540}
 [data-hc] .pic{filter:brightness(.5)}[data-hc] .link,[data-hc] a:not(.btn,.logo,.call){text-decoration:underline;text-underline-offset:5px}
 [data-space] :is(p,dd,li,.hint,summary,textarea){line-height:2.2!important;word-spacing:.12em}
+
+/* MOBILE ONLY: the whole site is one phone column, 360 to 430px wide. On a wider screen it stays 430px and centred. */
+html{background:#e9dfc8}html[data-theme=dark]{background:#0b0704}
+body{max-width:430px;margin:0 auto;min-height:100svh;box-shadow:0 0 0 1px #0000000d,0 10px 50px #2b1d0a26}
+dialog{max-width:430px}
+.desk{transform:scale(.92);transform-origin:center bottom}
+/* live price block: three cards, a small refresh icon beside the update time */
+.live{width:100%}.live h3{margin:0 0 10px;font-size:calc(17px*var(--z));text-align:center}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border:1px solid #ffffff4d;border-radius:14px;background:#140d04b3;color:#fff;text-align:center;line-height:1.35}
+.pc span{font-size:calc(13px*var(--z));color:#f4e6c6}.pc b{font-size:calc(19px*var(--z))}.pc small{font-size:calc(12.5px*var(--z));color:#f4e6c6}
+.pc.gold{background:#d9a93c;border-color:#d9a93c;color:#21170a}.pc.gold span,.pc.gold small{color:#3a2806}
+.upd{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:calc(13.5px*var(--z));color:#f4e6c6;line-height:1.5}
+.upd em{font-style:normal;display:block;font-size:calc(12px*var(--z));opacity:.85}
+.rf{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;color:inherit;padding:0}
+.rf svg{width:20px;height:20px}.rf.spin svg{animation:rfs .8s linear}@keyframes rfs{to{transform:rotate(-360deg)}}.rf:hover{background:#ffffff1f}
+/* welcome-back card and today's calculation popup (tabs). Pure CSS: works without JavaScript. */
+#lhello{display:none!important}
+.wban{display:flex;align-items:center;gap:8px;margin:-14px -16px 10px;padding:6px 8px 6px 16px;background:var(--tint);color:var(--ink);font-size:calc(14px*var(--z));line-height:1.5}
+.wban .t{flex:1}.wban .t b{color:var(--good)}.wban .t b.wdown{color:var(--bad)}
+.wban .go{padding:6px 12px;border-radius:12px;background:var(--main);color:var(--on);font-weight:700;font-size:calc(13px*var(--z));white-space:nowrap;cursor:pointer}
+.wban .cl{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none;cursor:pointer}.wban .cl svg{width:18px;height:18px}
+.pc{position:relative}
+.wbadge{position:absolute;top:-10px;inset-inline-start:50%;transform:translateX(50%);display:flex;align-items:center;gap:2px;padding:2px 9px;border-radius:12px;background:#1d6b35;color:#fff;font-size:calc(12px*var(--z));font-weight:700;white-space:nowrap;box-shadow:0 2px 6px #0006;cursor:pointer}
+.wbadge.wdown{background:#a3210f}
+.wtri{width:9px;height:9px;fill:currentColor;stroke:none}
+#wx:checked~#hv .wban{display:none}#wx:not(:checked)~#hv .wbadge{display:none}#wx:checked~#hv .pcs .pc:first-child{padding-top:16px}
+.wvh,.wl .vh{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+/*unused*/.welcome{width:100%;padding:14px 16px;border-radius:18px;background:var(--tint);color:var(--ink);border:1px solid #ecd9a6;font-size:calc(16px*var(--z));line-height:1.7}
+.welcome p+p{margin-top:4px}.wup{color:var(--good);font-weight:700}.wdown{color:var(--bad);font-weight:700}
+.wbtn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border:2px solid var(--main);border-radius:14px;background:var(--card);color:var(--main);font-weight:700;cursor:pointer}
+.wl{display:none}#wopen:checked~.wl{display:block}
+.wl .back{position:fixed;inset:0;z-index:60;background:#2b1d0a99;cursor:pointer}
+.wl .sheet{position:fixed;z-index:61;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,430px);max-height:92svh;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px #0005;padding-bottom:env(safe-area-inset-bottom);line-height:1.7;font-size:calc(16px*var(--z))}
+.wl .shead{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 0 16px}.wl .shead h2{font-size:calc(17px*var(--z))}
+.wl .x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;cursor:pointer}
+.wl .stabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 16px 8px;padding:4px;border-radius:14px;background:var(--tint)}
+.wl .stabs label{display:grid;place-items:center;min-height:42px;border-radius:10px;font-weight:600;font-size:calc(14px*var(--z));color:var(--soft);cursor:pointer}
+#wt0:checked~.stabs label:nth-child(1),#wt1:checked~.stabs label:nth-child(2),#wt2:checked~.stabs label:nth-child(3),#wt3:checked~.stabs label:nth-child(4){background:var(--card);color:var(--main);box-shadow:0 1px 4px #0002}
+.wl .panels>div{display:none}#wt0:checked~.panels .p0,#wt1:checked~.panels .p1,#wt2:checked~.panels .p2,#wt3:checked~.panels .p3{display:block}
+.wl .sbody{padding:4px 16px 16px;overflow-y:auto;max-height:calc(92svh - 120px)}
+.wl .stack>*+*{margin-top:14px}
+.wl .ok{display:flex;align-items:center;gap:6px;color:var(--good);font-weight:600;font-size:calc(14.5px*var(--z))}.wl .ok svg{width:18px;height:18px}
+.wl .big{margin-top:2px;font-weight:700;font-size:calc(20px*var(--z));line-height:1.4}.wl .big em{font-style:normal;font-size:calc(44px*var(--z));color:var(--main);margin:0 4px}
+.wl .muted{color:var(--soft);font-size:calc(14px*var(--z));line-height:1.6}
+.wl .pay{margin-top:6px}.wl .pay b{font-size:calc(19px*var(--z))}
+.wl .cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:16px;background:var(--main);color:var(--on);font-weight:700;font-size:calc(17px*var(--z))}
+.wl .hint2{color:var(--soft);font-size:calc(13px*var(--z));text-align:center;margin-top:6px;line-height:1.55}
+.wl .alert{padding:14px;border-radius:16px;background:var(--tint)}.wl .alert h3{font-size:calc(16px*var(--z));line-height:1.6;margin:0}
+.wl .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.wl .chips label{display:grid;place-items:center;min-height:46px;border:1px solid var(--edge);border-radius:14px;background:var(--card);font-weight:600;font-size:calc(15px*var(--z));cursor:pointer}
+.wl .alert input:nth-of-type(1):checked~.chips label:nth-child(1),.wl .alert input:nth-of-type(2):checked~.chips label:nth-child(2),.wl .alert input:nth-of-type(3):checked~.chips label:nth-child(3){border:2px solid var(--main)}
+.wl .yes{width:100%;min-height:50px;margin-top:10px;border:2px solid var(--main);border-radius:14px;background:var(--card);color:var(--main);font-weight:700}
+.wl .yes span{display:none}.wl .alert input:nth-of-type(1):checked~.yes .y0,.wl .alert input:nth-of-type(2):checked~.yes .y1,.wl .alert input:nth-of-type(3):checked~.yes .y2{display:inline}
+.wl .wa{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:10px;border:1.5px solid #4f9a5b;border-radius:16px;background:#e5f3e2;color:#1f4d27;font-weight:700}
+.wl .dl{margin:0}.wl .dl div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:calc(14.5px*var(--z))}.wl .dl dd{margin:0;font-weight:700}
+.wl .lnk{display:block;width:100%;min-height:44px;border:0;background:none;color:var(--main);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.wl .inst{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:2px solid var(--main);border-radius:14px;background:var(--card);color:var(--main);font-weight:700}
+.wl p,.wl h2{margin:0}
+/* menu: language, dark mode and accessibility behind a three-line button, with a refresh button beside it */
+.nav{position:relative;display:flex;align-items:center;gap:8px;flex:none}
+.nav .rf,.burger{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--edge);border-radius:50%;background:var(--card);color:var(--main);cursor:pointer;padding:0}
+.hero .nav .rf,.hero .burger{border-color:#ffffff8c;background:#140d04a6;color:#fff}
+.nav .rf svg,.burger svg{width:20px;height:20px}
+.menu{display:none;position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:30;min-width:210px;padding:6px;border-radius:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 30px #0006}
+.mnc:checked~.menu{display:block}
+.mnc:checked+.burger{background:var(--main);color:var(--on);border-color:var(--main)}
+.menu .tools{display:flex;flex-direction:column;gap:2px}
+.menu .tools button,.hero .menu .tools button{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:48px;height:auto;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--ink);font-weight:600;font-size:calc(15px*var(--z));text-align:start}
+.menu .tools button:hover{background:var(--tint)}
+.menu .tools button svg{color:var(--main)}
+.menu .tools button::after{content:attr(aria-label)}
+.menu .tools button[data-a=lang]{color:var(--main);font-weight:700}
+.menu .tools button[data-a=lang]::after{color:var(--ink);font-weight:600;margin-inline-start:4px}
 </style>
 </head>
 <body>
+<input type="checkbox" class="wvh" id="wx" aria-label="اقفل شريط أهلًا بيك تاني">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffefb5"/><stop offset=".45" stop-color="#e2b13f"/><stop offset=".8" stop-color="#bf8519"/><stop offset="1" stop-color="#efc763"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#e9bd52"/></linearGradient></defs></svg>
 <a class="skip" href="#type" data-skip>روح للمحتوى على طول</a>
-<main id="hv" hidden>
+<main id="hv">
 <section class="hero">
  <div class="pic"></div>
- <div class="bar"><span class="logo"><svg viewBox="0 0 58 38" aria-hidden="true"><path d="M0 38 20 0h17L17 38z" fill="#e0a83a"/><path d="M21 38 38 6l9 15-9 17z" fill="#b8770f"/><path d="m42 38 7-13 9 13z" fill="#efc25a"/></svg>عيار</span><div class="tools"></div></div>
+<div class="wban" hidden><span class="t">أهلًا بيك تاني، الجرام <b class="wupc"></b></span><label for="wopen" class="go">شوف حسبتك</label><label for="wx" class="cl" aria-label="اقفل الشريط"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></label></div>
+ <div class="bar"><span class="logo"><svg viewBox="0 0 58 38" aria-hidden="true"><path d="M0 38 20 0h17L17 38z" fill="#e0a83a"/><path d="M21 38 38 6l9 15-9 17z" fill="#b8770f"/><path d="m42 38 7-13 9 13z" fill="#efc25a"/></svg><bdi dir="ltr">Eldahab.org</bdi></span><div class="nav"><button class="rf" data-rf aria-label="حدّث السعر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></button><input type="checkbox" class="wvh mnc" id="mn1" aria-label="افتح القائمة"><label for="mn1" class="burger" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label><div class="menu"><div class="tools"><button data-a="lang" data-raw lang="en" aria-label="Switch to English">EN</button><button data-a="theme" aria-label="الوضع الغامق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button><button data-d="acc" aria-label="سهولة الاستخدام"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="12" cy="4.500" r="1.800"/><path d="M4.500 8.500 12 10l7.500-1.500M12 10v5M12 15l-3.500 6M12 15l3.500 6"/></svg></button></div></div></div></div>
  <div class="intro">
-  <div><h1 tabindex="-1">اعرف سعر دهبك قبل ما تدخل المحل</h1>
-   <p>«عيار» بيحسبلك فلوسك تجيب إيه، وسبايكك تتباع بكام، ويجهزلك رسالة لمحل قريب منك.</p><p id="lhello"></p></div>
+  <div><h1 tabindex="-1">اعرف سعر دهبك قبل ما تدخل المحل</h1><p id="lhello"></p></div>
   <button id="lmine" data-go="mine" hidden></button>
+<div class="live"><h3>سعر سبيكة الدهب النهارده في مصر</h3><div class="pcs"><div class="pc"><label for="wopen" class="wbadge" hidden></label><span>جرام عيار 24</span><b data-pv="24">6,425</b><small>جنيه</small></div><div class="pc"><span>جرام عيار 21</span><b data-pv="21">5,620</b><small>جنيه</small></div><div class="pc"><span>سبيكة 10 جرام</span><b data-pv="bar">65,090</b><small>جنيه</small></div></div></div>
   <div class="box" id="box">
    <p class="q" id="lq">عايز تعمل إيه؟</p>
    <div class="opts pair" role="group" aria-labelledby="lq"><button data-lop="buy" aria-pressed="false">عايز أشتري</button><button data-lop="sell" aria-pressed="false">عايز أبيع</button></div>
    <div id="amt"><label for="hb">معاك كام؟</label>
    <span class="money"><input id="hb" data-n="budget" inputmode="decimal" autocomplete="off" placeholder="اكتب المبلغ">جنيه</span></div>
+   <div id="wgt" style="margin-top:18px" hidden><p class="q" id="wq">وزن سبيكتك كام جرام؟</p>
+   <div class="opts" role="group" aria-labelledby="wq"><button data-lw="1" aria-pressed="false">1</button><button data-lw="2.5" aria-pressed="false">2.5</button><button data-lw="5" aria-pressed="false">5</button><button data-lw="10" aria-pressed="false">10</button><button data-lw="20" aria-pressed="false">20</button><button data-lw="50" aria-pressed="false">50</button><button data-lw="other" aria-pressed="false">غيره</button></div>
+   <span class="money" id="hwo" style="margin-top:12px" hidden><input id="hw" data-n="other" inputmode="decimal" autocomplete="off" placeholder="مثلًا 31.1" aria-label="اكتب الوزن بالجرام">جرام</span></div>
    <div id="quick" aria-live="polite" hidden></div>
    <p class="hint" id="hbn" style="margin-top:14px"></p>
    <p class="err" id="lerr" role="alert"></p>
@@ -339,7 +384,7 @@ tbody th{color:var(--ink)}td{font-size:calc(18px*var(--z))}
 </main>
 <div class="wrap">
 <header id="hd">
- <a class="logo" href="#type"><svg viewBox="0 0 58 38"><path d="M0 38 20 0h17L17 38z" fill="#e0a83a"/><path d="M21 38 38 6l9 15-9 17z" fill="#b8770f"/><path d="m42 38 7-13 9 13z" fill="#efc25a"/></svg>عيار</a><div class="tools"></div>
+ <a class="logo" href="#type"><svg viewBox="0 0 58 38"><path d="M0 38 20 0h17L17 38z" fill="#e0a83a"/><path d="M21 38 38 6l9 15-9 17z" fill="#b8770f"/><path d="m42 38 7-13 9 13z" fill="#efc25a"/></svg><bdi dir="ltr">Eldahab.org</bdi></a><div class="nav"><button class="rf" data-rf aria-label="حدّث السعر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></button><input type="checkbox" class="wvh mnc" id="mn2" aria-label="افتح القائمة"><label for="mn2" class="burger" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label><div class="menu"><div class="tools"><button data-a="lang" data-raw lang="en" aria-label="Switch to English">EN</button><button data-a="theme" aria-label="الوضع الغامق"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></button><button data-d="acc" aria-label="سهولة الاستخدام"><svg viewBox="0 0 24 24" class="" aria-hidden="true"><circle cx="12" cy="4.500" r="1.800"/><path d="M4.500 8.500 12 10l7.500-1.500M12 10v5M12 15l-3.500 6M12 15l3.500 6"/></svg></button></div></div></div>
 </header>
 <main id="app"></main>
 <footer><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>السعر النهائي بيتحدد في المحل حسب حالة الغلاف والكاش باك.</span>
@@ -365,11 +410,40 @@ tbody th{color:var(--ink)}td{font-size:calc(18px*var(--z))}
  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><button class="btn s" data-a="close">تمام</button><button class="btn s o" data-a="reset">ارجع للشكل العادي</button></div></dialog>
 <dialog id="priv"><h2>الخصوصية</h2><p>الحساب بيتم على جهازك، والبيانات اللي بتكتبها مش بتتسجل عندنا. بنحفظ على جهازك بس سعر آخر زيارة، واختياراتك للغة والشكل، وسبيكتك لو طلبت تحفظها. لما تفتح الخريطة أو واتساب، المنطقة أو الرسالة بتروح للخدمة اللي فتحتها.</p><p style="margin-top:10px">لو طلبت أقرب محل ليك، اسمك ورقمك ومنطقتك بيتبعتوا في رسالة واتساب إنت اللي بتبعتها.</p><button class="btn s" data-a="close" style="margin-top:18px">تمام</button></dialog>
 
+<input type="checkbox" class="wvh" id="wopen" aria-label="افتح الحسبة بسعر النهارده">
+<div class="wl"><label for="wopen" class="back" aria-label="اقفل"></label>
+<div class="sheet" role="dialog" aria-label="الحسبة بسعر النهارده"><div class="shead"><h2>الحسبة بسعر النهارده</h2><label for="wopen" class="x" aria-label="اقفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></label></div><input type="radio" class="wvh" name="wt" id="wt0" checked><input type="radio" class="wvh" name="wt" id="wt1"><input type="radio" class="wvh" name="wt" id="wt2"><input type="radio" class="wvh" name="wt" id="wt3"><div class="stabs"><label for="wt0">النتيجة</label><label for="wt1">التنبيه</label><label for="wt2">التفاصيل</label><label for="wt3">ابعتها</label></div><div class="panels"><div class="sbody p0"><p class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>حسبنا لـ <span data-w="bud"></span> جنيه بسعر النهارده</span></p><p class="big">تقدر تجيب<em data-w="g"></em>دهب عيار 24</p><p class="muted"><span data-w="it"></span>، شركة بي تي سي</p><p class="pay">هتدفع <b data-w="cost"></b> جنيه، ويفضل معاك <span data-w="left"></span> جنيه.</p><button class="cta" data-wshop>لاقيلي محل قريب مني</button><p class="hint2">عايز تشتري دهب؟ نساعدك تلاقي محل كويس قريب منك، من غير أي التزام.</p></div><div class="sbody p1"><div class="alert"><h3>تحب نقولك كل يوم الـ <span data-w="bud"></span> جنيه بتوعك بقت تجيب كام جرام؟</h3><p class="muted">إشعار واحد في اليوم بسعر الدهب، في الساعة اللي تختارها، وتقدر توقفه في أي وقت.</p><p class="muted" style="margin-top:6px">يوصلك الساعة كام؟</p><input type="radio" class="vh" name="hw" id="hw0" checked><input type="radio" class="vh" name="hw" id="hw1"><input type="radio" class="vh" name="hw" id="hw2"><div class="chips"><label for="hw0">9 الصبح</label><label for="hw1">1 الضهر</label><label for="hw2">8 بالليل</label></div><button class="yes"><span class="y0">أيوه، ابعتلي السعر كل يوم الساعة 9 الصبح</span><span class="y1">أيوه، ابعتلي السعر كل يوم الساعة 1 الضهر</span><span class="y2">أيوه، ابعتلي السعر كل يوم الساعة 8 بالليل</span></button><p class="hint2">من غير رقم ولا تسجيل، وتقدر توقفه في أي وقت.</p></div></div><div class="sbody p2"><p style="font-weight:700;margin-bottom:4px">تفاصيل الحسبة</p><dl class="dl"><div><dt>سعر جرام عيار 24</dt><dd data-w="ps"></dd></div><div><dt>المصنعية والدمغة</dt><dd data-w="fee"></dd></div><div><dt data-w="mul"></dt><dd data-w="tot"></dd></div><div><dt>شركة السبيكة</dt><dd>بي تي سي</dd></div><div><dt>الكاش باك</dt><dd>اسأل المحل</dd></div></dl></div><div class="sbody p3"><div class="stack"><div><p><b>فيه حد ناوي يشتري دهب؟</b> ابعتله الحاسبة، يمكن توفّر عليه مصنعية زيادة.</p><button class="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 9.5c.3 2 2.4 4.2 4.5 4.6l1.3-1.2 1.8.9"/></svg>ابعت الحاسبة لحد يستفيد منها</button><p class="hint2">اللي هيوصله لينك الحاسبة بس، ومحدش هيعرف انت حسبت كام.</p></div><div><button class="lnk" data-d="zakat" data-wclose>عندك دهب أو فلوس مدخرة؟ احسب زكاتها</button><button class="inst"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg>نزّل الحاسبة على موبايلك</button><p class="hint2">ببلاش ومن غير متجر، وتفتحها بضغطة زي أي تطبيق.</p></div></div></div></div></div></div>
 <script>
 {
 const $=i=>document.getElementById(i),app=$('app');
-const EN=Object.fromEntries(`عيار=>Ayar
-جنيه=>EGP
+const EN=Object.fromEntries(`جنيه=>EGP
+القائمة=>Menu
+افتح القائمة=>Open the menu
+شوف حسبتك=>See your numbers
+أهلًا بيك تاني، الجرام=>Welcome back. The gram price
+زاد # جنيه=>rose $1 EGP
+نزل # جنيه=>fell $1 EGP
+اقفل الشريط=>Close the banner
+الحسبة بسعر النهارده=>Today's calculation
+شوف الحسبة بسعر النهارده=>See today's calculation
+أهلًا بيك تاني.=>Welcome back.
+النتيجة=>Result
+التنبيه=>Alert
+التفاصيل=>Details
+ابعتها=>Share
+لاقيلي محل قريب مني=>Find me a shop nearby
+سعر سبيكة الدهب النهارده في مصر=>Gold prices in Egypt today
+جرام عيار #=>$1K gram
+سبيكة # جرام=>$1 g bar
+سعر الصاغة، آخر تحديث=>Jewellers' price, last updated
+بيتحدّث لوحده كل 5 دقايق=>Updates by itself every 5 minutes
+حدّث السعر=>Refresh the price
+اختياري. الغلاف السليم ممكن يرجعلك «كاش باك»، يعني جزء من المصنعية اللي دفعتها.=>Optional. A sealed bar may get you "cashback", part of the making charge you paid.
+فيه كاش باك محسوب.=>Cashback is included.
+الكاش باك صفر لحد ما المحل يأكده.=>Cashback is zero until the shop confirms it.
+محسوبة من غير كاش باك.=>Worked out without cashback.
+غيّر البيانات=>Change the details
+كمّل حساب البيع=>Continue the sale estimate
 فلوسك تجيب حوالي=>Your money buys about
 # جرام سبايك=>$1 grams of bars
 هتدفع #، ويتبقى # جنيه.=>You pay $1 and keep $2 EGP.
@@ -432,7 +506,7 @@ const EN=Object.fromEntries(`عيار=>Ayar
 بيريّح العين في القراية.=>Easier on the eyes when reading.
 ارجع للشكل العادي=>Reset to normal
 اعرف سعر دهبك قبل ما تدخل المحل=>Know your gold's price before you walk in
-«عيار» بيحسبلك فلوسك تجيب إيه، وسبايكك تتباع بكام، ويجهزلك رسالة لمحل قريب منك.=>Ayar works out what your money buys and what your bars sell for, then writes the message for a shop near you.
+«Eldahab.org» بيحسبلك فلوسك تجيب إيه، وسبايكك تتباع بكام، ويجهزلك رسالة لمحل قريب منك.=>Eldahab.org works out what your money buys and what your bars sell for, then writes the message for a shop near you.
 عايز تعمل إيه؟=>What do you want to do?
 عايز أشتري=>I want to buy
 عايز أبيع=>I want to sell
@@ -583,9 +657,9 @@ const EN=Object.fromEntries(`عيار=>Ayar
 المصنعية والدمغة لكل جرام=>Making charge and hallmark per gram
 المصنعية لكل جرام بالجنيه=>Making charge per gram in EGP
 ده الرقم اللي إنت كتبته.=>This is the figure you entered.
-المصنعية هي أجرة تصنيع القطعة. الرقم ده تقدير من موقع «عيار» مش من محل: 5.5% من سعر الجرام، لأن المشغولات العادية مصنعيتها غالبًا بين 3% و8%. الشغل اليدوي أغلى، والمحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of crafting the piece. This figure is Ayar's estimate, not a shop's: 5.5% of the gram price, because ordinary jewellery is usually between 3% and 8%. Handmade work costs more, and the shop sets the final figure.
-المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة # جرام بـ # جنيه، منهم # تمن الدهب، فالباقي # جنيه على # جرام. المحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of making and hallmarking the piece. This figure is Ayar's estimate, not a shop's: a $1 gram bar costs $2 EGP, of which $3 is gold, leaving $4 EGP over $5 grams. The shop sets the final figure.
-المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة # جرام بـ # جنيه، منهم # تمن الدهب، فالباقي # جنيه على # جرام. مصنعية الجنيهات ممكن تختلف. المحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of making and hallmarking the piece. This figure is Ayar's estimate, not a shop's: a $1 gram bar costs $2 EGP, of which $3 is gold, leaving $4 EGP over $5 grams. Gold pounds may differ. The shop sets the final figure.
+المصنعية هي أجرة تصنيع القطعة. الرقم ده تقدير من موقع «Eldahab.org» مش من محل: 5.5% من سعر الجرام، لأن المشغولات العادية مصنعيتها غالبًا بين 3% و8%. الشغل اليدوي أغلى، والمحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of crafting the piece. This figure is Eldahab.org's estimate, not a shop's: 5.5% of the gram price, because ordinary jewellery is usually between 3% and 8%. Handmade work costs more, and the shop sets the final figure.
+المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «Eldahab.org» مش من محل: سبيكة # جرام بـ # جنيه، منهم # تمن الدهب، فالباقي # جنيه على # جرام. المحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of making and hallmarking the piece. This figure is Eldahab.org's estimate, not a shop's: a $1 gram bar costs $2 EGP, of which $3 is gold, leaving $4 EGP over $5 grams. The shop sets the final figure.
+المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «Eldahab.org» مش من محل: سبيكة # جرام بـ # جنيه، منهم # تمن الدهب، فالباقي # جنيه على # جرام. مصنعية الجنيهات ممكن تختلف. المحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of making and hallmarking the piece. This figure is Eldahab.org's estimate, not a shop's: a $1 gram bar costs $2 EGP, of which $3 is gold, leaving $4 EGP over $5 grams. Gold pounds may differ. The shop sets the final figure.
 شوف هتجيب إيه=>See what you get
 اكتب الميزانية.=>Enter your budget.
 اختار نوع الدهب.=>Choose a type of gold.
@@ -718,6 +792,16 @@ const EN=Object.fromEntries(`عيار=>Ayar
 الوادي الجديد=>New Valley
 شمال سيناء=>North Sinai
 جنوب سيناء=>South Sinai
+وزن سبيكتك كام جرام؟=>How many grams is your bar?
+جرام=>g
+سبيكتك تتباع بحوالي=>Your bar sells for about
+سبايكك تتباع بحوالي=>Your bars sell for about
+عيار 24 من غير كاش باك، بسعر بيع 24 ديسمبر.=>24K without cashback, at the 24 December selling price.
+عيار # من غير كاش باك، بسعر بيع # ديسمبر.=>$1K without cashback, at the $2 December selling price.
+أكتر من سبيكة؟ شوف التفاصيل=>More than one bar? See details
+معاك مشغولات أو جنيه دهب؟=>Got jewellery or a gold pound?
+شوف سبيكتك تتباع بكام=>See what your bar sells for
+اختياري. المحل غالبًا هيسألك عنها، وبتتكتب في رسالتك.=>Optional. The shop will probably ask, and it goes in your message.
 السلام عليكم،=>Hello,
 عايز أبيع سبيكة # جرام عيار #.=>I want to sell a $1 g bar of $2K gold.
 عايز أبيع # سبايك، الواحدة # جرام عيار #.=>I want to sell $1 bars, $2 g each, $3K gold.
@@ -747,7 +831,7 @@ let P={lang:'ar',...PLAIN};
 function prefs(){
  const h=document.documentElement,en=P.lang==='en',dark=P.theme==='dark';
  restore();h.lang=P.lang;h.dir=en?'ltr':'rtl';h.dataset.theme=P.theme;h.style.setProperty('--z',P.z);h.toggleAttribute('data-hc',P.hc);h.toggleAttribute('data-space',P.space);
- document.title=en?'Ayar gold guide':'عيار دليل الذهب';
+ document.title=en?'Eldahab.org gold guide':'Eldahab.org دليل الدهب';
  document.querySelectorAll('.tools').forEach(e=>e.innerHTML=`<button data-a="lang" data-raw lang="${en?'ar':'en'}" aria-label="${en?'التحويل للعربية':'Switch to English'}">${en?'عربي':'EN'}</button><button data-a="theme" aria-label="${dark?'الوضع الفاتح':'الوضع الغامق'}">${ic(dark?'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>':'<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/>')}</button><button data-d="acc" aria-label="سهولة الاستخدام">${ic('<circle cx="12" cy="4.500" r="1.800"/><path d="M4.500 8.500 12 10l7.500-1.500M12 10v5M12 15l-3.500 6M12 15l3.500 6"/>')}</button>`);
  document.querySelectorAll('[data-pk=z]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.pv===P.z));
  for(const [k,v] of [['hc',P.hc],['space',P.space]])document.querySelector(`[data-pk=${k}]`).setAttribute('aria-checked',v);
@@ -766,11 +850,11 @@ const f0=n=>Math.round(n).toLocaleString('en-US');
 function seed(L){if(!L||!L.k24||!(L.k24.sell>1000)||!(L.k24.buy>1000))return false;REF.ps=f0(L.k24.sell);REF.pb=f0(L.k24.buy);P21=L.k21&&L.k21.sell>1000?L.k21.sell:Math.floor(L.k24.sell*21/24);B21=L.k21&&L.k21.buy>1000?L.k21.buy:0;if(L.usd&&L.usd.bank>10)USD.bank=L.usd.bank;if(L.oz>500)USD.oz=L.oz;if(L.usd&&L.usd.gold>10)USD.saga=L.usd.gold;LIVE=L;return true}
 try{seed(JSON.parse(localStorage.getItem('gold_price')))}catch{}
 const CAIRO=d=>{try{return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'long'}).format(d)}catch{return ''}};
-const DAYTXT=()=>{const m=LIVE&&LIVE.srcTime&&LIVE.srcTime.match(/(\d{1,2}) ([^\s،]+)،/);return m?m[1]+' '+m[2]:LIVE&&LIVE.at?CAIRO(new Date(LIVE.at)):CAIRO(new Date())};
+const DAYTXT=()=>{const m=LIVE&&LIVE.srcTime&&LIVE.srcTime.match(/(\d{1,2}) ([^\s،]+)،/);return m?m[1]+' '+m[2]:LIVE&&LIVE.at?CAIRO(new Date(LIVE.at)):'24 ديسمبر'};
 const ENW={'السبت':'Saturday','الأحد':'Sunday','الاثنين':'Monday','الإثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December','مساءً':'PM','مساء':'PM','صباحًا':'AM','صباحا':'AM'};
-const ent=t=>t.replace(/،/g,',').replace(/[؀-ۿ]+/g,w=>ENW[w]??w);
+const ent=t=>t.replace(/،/g,',').replace(/[\u0600-\u06FF]+/g,w=>ENW[w]??w);
 const reg=(a,e)=>{const k=a.replace(NUM,'#');if(!AR.test(e))EN[k]=e;return a};
-const WHEN=()=>{const t=LIVE&&LIVE.srcTime?LIVE.srcTime:DAYTXT();return reg('سعر الشراء والبيع والدولار آخر تحديث '+t+'. الأسعار مش بتتحدث تلقائيًا، فلو معاك سعر أحدث اكتبه.','Buying, selling and dollar prices last updated '+ent(t)+'. Prices do not update by themselves, so enter a newer one if you have it.')};
+const WHEN=()=>{const t=LIVE&&LIVE.srcTime?LIVE.srcTime:DAYTXT();return reg('سعر الشراء والبيع والدولار آخر تحديث '+t+'. لو معاك سعر أحدث اكتبه.','Buying, selling and dollar prices last updated '+ent(t)+'. If you have a newer price, enter it.')};
 const HINT=()=>reg('سبايك عيار 24 بالمصنعية، بسعر '+DAYTXT()+'.','24K bars, making charge included, at the '+ent(DAYTXT())+' price.');
 let NEAR=false;
 (function(){try{const q=new URLSearchParams(location.search),g=q.get('geo');if(q.get('shop')==='1')sessionStorage.setItem('gold_shop','1');
@@ -815,9 +899,36 @@ function group(e){
  const o=a.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+$)/g,',')+(r.length?'.'+r.join('').slice(0,2):'');
  if(o===v)return;e.value=o;let i=o.length;while(right>0&&i>0)if(o[--i]!==',')right--;if(o[i-1]===',')i--;e.setSelectionRange(i,i);
 }
-let hello='',bars=[],gone=null,SEEN=null;
-const hi=()=>{const o=SEEN;hello='';if(!o||!LIVE||!(o.ps>1000))return;const d=num(REF.ps)-o.ps;if(d)hello=`أهلًا بيك تاني. من آخر زيارة جرام 24 ${d<0?'نزل':'زاد'} ${fmt(Math.abs(d))} جنيه.`;else if(o.day!==new Date().toDateString())hello='أهلًا بيك تاني. سعر الجرام زي ما هو من آخر زيارة.'};
+let hello='',bars=[],gone=null,SEEN=null,CALC=0,DEFER=null,started=false;
 const faq=()=>{for(const e of [$('qa').querySelector('p'),$('fq').querySelector('p')])if(e)e.textContent=QA[0][1]};
+const change=()=>SEEN&&SEEN.back&&SEEN.ps>1000&&LIVE?num(REF.ps)-SEEN.ps:0;
+const calcOf=B=>{const k=s.kind,b=s.budget;s.kind='bar';s.budget=String(B);const r=buy();s.kind=k;s.budget=b;return r};
+const keep=B=>{if(B>0&&B!==CALC){CALC=B;if(started)disk()}};
+const W=(k,v)=>document.querySelectorAll('[data-w='+k+']').forEach(e=>{if(WSIG[k]!==v||!e.firstChild)e.textContent=v;});const WSIG={};
+function wel(){const d=change(),a=Math.abs(d),dn=d<0,B=document.querySelector('.wban'),G=document.querySelector('.wbadge'),c=CALC?calcOf(CALC):null,has=!!c&&c.g>0,sig=[d,has].join();
+ if(wel.sig!==sig){wel.sig=sig;B.hidden=G.hidden=!d;let x='';try{x=sessionStorage.getItem('gold_wx')||''}catch{}$('wx').checked=!!d&&x==='1';
+  if(d){const t=(dn?'نزل ':'زاد ')+fmt(a)+' جنيه',b=B.querySelector('b');b.textContent=t;b.className=dn?'wdown':'wupc';B.querySelector('.go').hidden=!has;
+   G.className='wbadge'+(dn?' wdown':'');G.setAttribute('aria-label','الجرام '+t+(has?'، شوف حسبتك':''));if(has)G.setAttribute('for','wopen');else G.removeAttribute('for');G.style.cursor=has?'':'default';G.style.color=dn?'#fff':'';
+   G.innerHTML=`<svg class="wtri" viewBox="0 0 10 10" aria-hidden="true"><path d="${dn?'M5 9 1 2h8z':'M5 1 9 8H1z'}"/></svg>${fmt(a)}`}}
+ if(!has){$('wopen').checked=false;return}
+ const p=num(s.ps),f=num(s.fee),o={bud:fmt(CALC),g:fmt(c.g,2)+' جرام',it:c.it.map(([z,n])=>name(z)+(n>1?' × '+n:'')).join(' + '),cost:fmt(c.cost),left:fmt(CALC-Math.round(c.cost)),ps:fmt(p)+' جنيه',fee:fmt(f,2)+' للجرام',mul:fmt(c.g,2)+' جرام × '+fmt(p+f,2),tot:fmt(c.cost)+' جنيه'};
+ for(const k in o){W(k,o[k]);WSIG[k]=o[k]}}
+const PT=['09:00','13:00','20:00'],pushCan=()=>{return false;try{return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&Notification.permission!=='denied'&&/(^|\.)eldahab\.org$/i.test(location.hostname)}catch{return false}};
+const b64=b=>{const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const pushIs=()=>{try{return Notification.permission==='granted'&&localStorage.getItem('gold_push_daily')==='1'?localStorage.getItem('gold_push_t')||'09:00':''}catch{return ''}};
+function alertDraw(){const y=document.querySelector('.wl .yes'),ok=pushCan(),t=PT[[0,1,2].find(i=>$('hw'+i).checked)||0],on=ok&&pushIs()===t;
+ document.querySelector('.wl .stabs label:nth-child(2)').hidden=document.querySelector('.wl .p1').hidden=!ok;document.querySelector('.wl .stabs').style.gridTemplateColumns=ok?'':'repeat(3,minmax(0,1fr))';if(!ok&&$('wt1').checked)$('wt0').checked=true;
+ y.setAttribute('aria-pressed',on);const i=y.querySelector('svg');if(on&&!i)y.insertAdjacentHTML('afterbegin',OK);if(!on&&i)i.remove();y.style.cssText=on?'display:flex;align-items:center;justify-content:center;gap:8px':''}
+async function alertOn(y){const t=PT[[0,1,2].find(i=>$('hw'+i).checked)||0];if(y.disabled||pushIs()===t)return;y.disabled=true;
+ try{const k=await (await fetch('/api/push?a=key',{cache:'no-store'})).json();if(!k||!k.ready||!k.key)throw 0;
+  if(await Notification.requestPermission()!=='granted')throw 0;
+  await navigator.serviceWorker.register('/gold-sw.js',{scope:'/'});const R=await navigator.serviceWorker.ready;
+  let sub=await R.pushManager.getSubscription();const had=!!sub;if(!sub)sub=await R.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});
+  const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'sub',sub:sub.toJSON(),first:!had,daily:true,t})});if(!r.ok)throw 0;
+  localStorage.setItem('gold_push_daily','1');localStorage.setItem('gold_push_t',t);localStorage.setItem('gold_push_was','1')}catch{}
+ y.disabled=false;alertDraw()}
+function inst(){const b=document.querySelector('.wl .inst');b.hidden=b.nextElementSibling.hidden=!DEFER}
+addEventListener('beforeinstallprompt',e=>{if(!['/','/index.html'].includes(location.pathname))return;e.preventDefault();DEFER=e;if(started)inst()});addEventListener('appinstalled',()=>{DEFER=null;if(started)inst()});
 const BAR=['comp','w','other','qty','paid','seal','cash'],pick=()=>Object.fromEntries(BAR.map(k=>[k,s[k]]));
 const kept=()=>{const j=JSON.stringify(pick());return bars.findIndex(b=>JSON.stringify(b)===j)};
 const weight=(x=s)=>x.w==='other'?num(x.other):num(x.w);
@@ -837,7 +948,7 @@ function buy(){
 }
 const quick=()=>{const k=s.kind;s.kind='bar';const b=buy();s.kind=k;return b};
 const name=(z,c)=>c?COIN[z]:`سبيكة ${fmt(z,2)} جرام`;
-const steps=n=>{const L=!s.op?['نوع العملية','البيانات','النتيجة']:s.op==='sell'?['نوع العملية','بيانات السبيكة','تقدير البيع']:['نوع العملية','نوع الدهب','هتجيب إيه'];
+const steps=n=>{const L=!s.op?['نوع العملية','البيانات','النتيجة']:s.op==='sell'?['بيانات السبيكة','تقدير البيع']:['نوع العملية','نوع الدهب','هتجيب إيه'];
  return `<ol class="steps">${L.map((t,i)=>`<li class="${i<n?'on':''}" ${i===n-1?'aria-current="step"':''}><i>${i<n-1?OK:i+1}</i>${t}</li>`).join('')}</ol>`};
 const top=(h,p,n)=>`<h1 tabindex="-1">${h}</h1><p class="sub">${p}</p>${steps(n)}`;
 const press=(k,arr,c='')=>`<div class="opts ${c}">${arr.map(([v,t])=>`<button data-set="${k}" data-v="${v}" aria-pressed="${s[k]===v}">${t}</button>`).join('')}</div>`;
@@ -857,7 +968,8 @@ const out=()=>view==='ask'||view==='shop'&&s.shop==='x';
 const form=()=>`<div class="two" style="align-items:start"><label class="f">المحافظة<select id="city" data-n="city"><option value="">اختار المحافظة</option>${CITY.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></label><label class="f">المنطقة<input id="area" data-n="area" placeholder="مثلًا بني مزار"></label></div>
  <label class="f">اسمك<input id="name" data-n="name" autocomplete="name"></label>
  <label class="f">رقم موبايلك<span class="hint">عشان نرد عليك.</span><input id="uphone" data-n="uphone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" autocomplete="tel"></label><p class="err" id="err" role="alert"></p>`;
-const note=()=>`<div><h2>رسالتك</h2><label class="f" style="margin-top:0"><span class="hint">تقدر تعدّلها</span><textarea id="msg" data-n="msg" rows="8"></textarea></label><a class="btn" id="wa" target="_blank" rel="noopener" style="width:100%;margin-top:14px">${out()?'ابعت طلبك على واتساب':'إرسال على واتساب'}</a><p class="hint" id="st" role="status" style="margin-top:10px;text-align:center"></p>${out()?'<a class="btn o s" id="map" target="_blank" rel="noopener" style="width:100%;margin-top:14px">دوّر بنفسك على الخريطة</a>':''}</div>`;
+const maker=()=>`<label class="f">الشركة<span class="hint">اختياري. المحل غالبًا هيسألك عنها، وبتتكتب في رسالتك.</span><select id="comp" data-n="comp"><option value="">اختار الشركة</option>${COMP.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></label>`;
+const note=()=>`<div>${view==='shop'&&s.op==='sell'?maker().replace('class="f"','class="f" style="margin:0 0 26px"'):''}<h2>رسالتك</h2><label class="f" style="margin-top:0"><span class="hint">تقدر تعدّلها</span><textarea id="msg" data-n="msg" rows="8"></textarea></label><a class="btn" id="wa" target="_blank" rel="noopener" style="width:100%;margin-top:14px">${out()?'ابعت طلبك على واتساب':'إرسال على واتساب'}</a><p class="hint" id="st" role="status" style="margin-top:10px;text-align:center"></p>${out()?'<a class="btn o s" id="map" target="_blank" rel="noopener" style="width:100%;margin-top:14px">دوّر بنفسك على الخريطة</a>':''}</div>`;
 const cell=v=>{let d=lat(v).replace(/\D/g,'').replace(/^00/,'');if(/^01\d{9}$/.test(d))d='2'+d;return /^201\d{9}$/.test(d)?d:''};
 const lack=()=>!s.city?['#city','اختار المحافظة.']:!s.area.trim()?['#area','اكتب منطقتك.']:!s.name.trim()?['#name','اكتب اسمك.']:!cell(s.uphone)?['#uphone','اكتب موبايل مصري من 11 رقم.']:null;
 const want=()=>valid()?draft().split('\n').slice(1,-1).join('\n'):s.op==='sell'?'عايز أبيع دهب.':s.op==='buy'?`عايز أشتري دهب${num(s.budget)?` بميزانية ${fmt(num(s.budget))} جنيه`:''}.`:'';
@@ -866,12 +978,13 @@ const request=()=>{const at=[s.area.trim(),s.city].filter(Boolean).join('، ');r
 const V={
 type:()=>'',
 
-details:()=>s.op==='sell'?top('سبايكك تتباع بكام؟','هنحسب لك سعر البيع التقريبي على آخر سعر مسجل.',2)+`<div class="card split"><div class="main">
+details:()=>s.op==='sell'?top('سبايكك تتباع بكام؟','هنحسب لك سعر البيع التقريبي على آخر سعر مسجل.',1)+`<div class="card split"><div class="main">
  <div class="head"><h2>إيه تفاصيل السبيكة؟</h2><span class="tag">${TAG}بيع</span></div>
- <label class="f">الشركة<span class="hint">اسمها مكتوب على السبيكة أو الغلاف.</span><select id="comp" data-n="comp"><option value="">اختار الشركة</option>${COMP.map(c=>`<option value="${c}">${c}</option>`).join('')}</select></label>
  <div class="f" role="group" aria-label="وزن السبيكة بالجرام">وزن السبيكة بالجرام${press('w',[...['1','2.5','5','10','20','50'].map(x=>[x,x]),['other','غيره']])}</div>
  ${s.w==='other'?'<label class="f">اكتب الوزن بالجرام<input id="other" data-n="other" inputmode="decimal" placeholder="مثلًا 31.1"></label>':''}
  <div class="line"><span>عدد السبايك</span><span class="count"><button data-q="1" aria-label="زوّد">+</button><output id="qty">${s.qty}</output><button data-q="-1" aria-label="قلّل" ${s.qty<2?'disabled':''}>−</button></span></div>
+ <div class="f" role="group" aria-label="حالة الغلاف">غلاف السبيكة سليم؟<span class="hint">اختياري. الغلاف السليم ممكن يرجعلك «كاش باك»، يعني جزء من المصنعية اللي دفعتها.</span>${press('seal',[['yes','سليم'],['no','مفتوح']],'pair')}</div>
+ ${s.seal==='yes'?`<div class="line"><label for="cash">الكاش باك لكل جرام<span class="hint">سيبه صفر لحد ما المحل يأكده.</span></label>${money('cash','الكاش باك لكل جرام بالجنيه')}</div>`:''}
  <div class="line rule"><label for="paid">كنت دفعت كام؟<span class="hint">اختياري، عشان تعرف كسبت ولا خسرت.</span></label>${money('paid','إجمالي سعر الشراء بالجنيه','مثلًا 70,000')}</div>
  <p class="err" id="err" role="alert"></p></div>
  <div class="side">${IMG}<h2 id="cap"></h2><p id="cap2"></p></div></div>
@@ -886,11 +999,10 @@ details:()=>s.op==='sell'?top('سبايكك تتباع بكام؟','هنحسب �
  <p class="err" id="err" role="alert"></p></div></div>
  ${foot('type',`<button class="btn" data-a="calc">شوف هتجيب إيه ${NEXT}</button>`)}`,
 
-estimate:()=>s.op==='sell'?top('ده تقدير بيع سبايكك','محسوب على سعر بيع الجرام '+fmt(num(s.pb))+' جنيه لعيار 24.',3)+`<div class="card split"><div class="main">
+estimate:()=>s.op==='sell'?top('ده تقدير بيع سبايكك','محسوب على سعر بيع الجرام '+fmt(num(s.pb))+' جنيه لعيار 24.',2)+`<div class="card split"><div class="main">
  <div class="head"><h2>هتستلم تقريبًا</h2><span class="tag">${TAG}بيع</span></div><div id="res" aria-live="polite"></div>
- <div class="f" role="group" aria-label="حالة الغلاف">غلاف السبيكة سليم؟<span class="hint">الغلاف السليم ممكن يرجعلك «كاش باك»، يعني جزء من المصنعية اللي دفعتها.</span>${press('seal',[['yes','سليم'],['no','مفتوح']],'pair')}</div>
- ${s.seal==='yes'?`<div class="line"><label for="cash">الكاش باك لكل جرام<span class="hint">سيبه صفر لحد ما المحل يأكده.</span></label>${money('cash','الكاش باك لكل جرام بالجنيه')}</div>`:s.seal!=='no'?'':'<p class="hint" style="margin-top:14px">حسبناها من غير كاش باك. اسأل المحل لو الغلاف المفتوح عليه خصم.</p>'}</div>
- <div class="side">${IMG}<h2>${s.qty>1?s.qty+' × ':''}سبيكة ${fmt(weight(),2)} جرام</h2><p>${esc(s.comp)} • عيار 24</p><div id="facts" style="width:100%"></div><button class="link" data-a="save">${kept()>=0?"امسح السبيكة المحفوظة":"احفظها على جهازي"}</button>${bars.length?'<button class="link" data-go="mine">شوف كل سبايكك</button>':""}</div></div>
+ <p class="hint" style="margin-top:14px">${s.seal==='yes'?(num(s.cash)?'فيه كاش باك محسوب.':'الكاش باك صفر لحد ما المحل يأكده.'):'محسوبة من غير كاش باك.'} <button class="link" data-go="details" style="padding:0;min-height:0;text-decoration:underline">غيّر البيانات</button></p></div>
+ <div class="side">${IMG}<h2>${s.qty>1?s.qty+' × ':''}سبيكة ${fmt(weight(),2)} جرام</h2><p>${s.comp?esc(s.comp)+' • ':''}عيار 24</p><div id="facts" style="width:100%"></div><button class="link" data-a="save">${kept()>=0?"امسح السبيكة المحفوظة":"احفظها على جهازي"}</button>${bars.length?'<button class="link" data-go="mine">شوف كل سبايكك</button>':""}</div></div>
  ${foot('details',`<button class="btn" data-go="shop">${NEAR?'شوف محل قريب':'اطلب أقرب محل ليك'} ${NEXT}</button>`)}`
  :(b=>top('فلوسك تجيب '+(b.jewel?'حوالي ':'')+fmt(b.g,2)+' جرام','محسوبة بالمصنعية، وسعر الجرام '+fmt(unit())+' جنيه (عيار '+b.kar+').',3)+`<div class="card split"><div class="main">
  <div class="head"><h2>${b.jewel?'مشغولات عيار '+b.kar:'القطع المناسبة'}</h2><span class="tag">${TAG}شراء</span></div>
@@ -916,30 +1028,33 @@ mine:()=>{const v=bars.map(b=>sell(b)),sum=v.reduce((a,r)=>a+r.total,0);
  ${foot('type',`<button class="btn" data-a="add">ضيف سبيكة ${NEXT}</button>`)}`}
 };
 const auto=()=>{if(out())return request();const m=draft();return P.lang==='en'?m.split('\n').map(tr).join('\n')+'\n\n'+m:m};
-const draft=()=>{if(s.op==='sell'){const r=sell();return `السلام عليكم،\nعايز أبيع ${s.qty>1?s.qty+' سبايك، الواحدة':'سبيكة'} ${fmt(weight(),2)} جرام عيار 24.\nالشركة: ${s.comp}.\n${s.seal?'الغلاف '+(s.seal==='yes'?'سليم':'مفتوح')+'.\n':''}تقديري حوالي ${fmt(r.total)} جنيه.\nممكن أعرف هتشتري الجرام بكام دلوقتي، والكاش باك كام؟`}
+const draft=()=>{if(s.op==='sell'){const r=sell();return `السلام عليكم،\nعايز أبيع ${s.qty>1?s.qty+' سبايك، الواحدة':'سبيكة'} ${fmt(weight(),2)} جرام عيار 24.\n${s.comp?`الشركة: ${s.comp}.\n`:''}${s.seal?'الغلاف '+(s.seal==='yes'?'سليم':'مفتوح')+'.\n':''}تقديري حوالي ${fmt(r.total)} جنيه.\nممكن أعرف هتشتري الجرام بكام دلوقتي، والكاش باك كام؟`}
  const b=buy();if(b.jewel)return `السلام عليكم،\nعايز أشتري مشغولات عيار ${b.kar} بميزانية ${fmt(num(s.budget))} جنيه، يعني في حدود ${fmt(b.g,1)} جرام.\nممكن أعرف سعر الجرام دلوقتي، والمصنعية، وإيه القطع المتاحة؟`;return `السلام عليكم،\nعايز أشتري بميزانية ${fmt(num(s.budget))} جنيه:\n${b.it.map(([z,n])=>`- ${name(z,b.coin)} × ${n}`).join('\n')}\nممكن أعرف سعر الجرام دلوقتي، والمصنعية، والكاش باك عند البيع؟`};
 
 let view='type';
-const valid=()=>s.op==='sell'?!!s.comp&&weight()>0:s.op==='buy'&&buy().g>0;
+const valid=()=>s.op==='sell'?weight()>0:s.op==='buy'&&buy().g>0;
 const clear=()=>{if($('err'))$('err').textContent='';app.querySelectorAll('.miss').forEach(e=>e.classList.remove('miss'))};
 function miss(q,msg){clear();const e=app.querySelector(q),w=e.closest('.f,.line')||e.parentElement;w.classList.add('miss');w.after($('err'));$('err').textContent=msg;e.focus({preventScroll:true});w.scrollIntoView({block:'center'})}
 function check(){
- if(s.op==='sell')return !s.comp?miss('#comp','اختار الشركة.'):!s.w?miss('[data-set=w]','اختار وزن السبيكة.'):miss('#other','اكتب الوزن بالجرام.');
+ if(s.op==='sell')return !s.w?miss('[data-set=w]','اختار وزن السبيكة.'):miss('#other','اكتب الوزن بالجرام.');
  if(!num(s.budget))return miss('#budget','اكتب الميزانية.');
  if(!s.kind)return miss('[data-set=kind]','اختار نوع الدهب.');
  if(s.kind==='jewel'&&!s.kar)return miss('[data-set=kar]','اختار عيار المشغولات.');
  s.edit=true;render();miss('#budget',(s.kind==='jewel'?'المبلغ ده أقل من تمن جرام واحد، وهو حوالي ':'المبلغ ده أقل من أصغر قطعة، وهي حوالي ')+fmt(buy().min)+' جنيه.');
 }
 function land(){
- const sale=s.op==='sell',q=!sale&&num(s.budget)?quick():null,yes=q&&q.g>0,ready=sale||yes;
- $('quick').hidden=!q;$('lmore').hidden=!yes;$('lact').className=yes?'pairs':'';$('lask').className=yes?'btn o':'link';$('lask').hidden=yes&&!NEAR;$('lask').textContent=yes?'أنا في منطقة تانية':'مش من القاهرة؟ اطلب أقرب محل ليك';
+ const sale=s.op==='sell',w=0,q=!sale&&num(s.budget)?quick():null,yes=sale?w>0:!!q&&q.g>0;if(yes&&q)keep(num(s.budget));
+ $('quick').hidden=!q&&!w;$('lmore').hidden=!yes;$('lact').className=yes?'pairs':'';$('lask').className=yes?'btn o':'link';$('lask').hidden=yes&&!NEAR;$('lask').textContent=yes?'أنا في منطقة تانية':'مش من القاهرة؟ اطلب أقرب محل ليك';
+ if(w)$('quick').innerHTML=`<span>${s.qty>1?'سبايكك تتباع بحوالي':'سبيكتك تتباع بحوالي'}</span><strong>${fmt(sell().total)} جنيه</strong><div><span>${name(w)}</span>${s.qty>1?' × '+s.qty:''}</div><p class="hint">${reg('عيار 24 من غير كاش باك، بسعر بيع '+DAYTXT()+'.','24K without cashback, at the '+ent(DAYTXT())+' selling price.')}</p>`;
  if(q)$('quick').innerHTML=yes?`<span>فلوسك تجيب حوالي</span><strong>${fmt(q.g,2)} جرام سبايك</strong><div>${q.it.map(([z,n])=>`<span>${name(z)}</span>${n>1?' × '+n:''}`).join(' + ')}</div><p>هتدفع ${fmt(q.cost)}، ويتبقى ${fmt(num(s.budget)-Math.round(q.cost))} جنيه.</p><p class="hint">${HINT()}</p>`:`<p>المبلغ ده أقل من أصغر قطعة، وهي حوالي ${fmt(q.min)} جنيه.</p>`;
  const all=bars.reduce((a,b)=>a+sell(b).total,0);$('lmine').hidden=!bars.length;
  $('lmine').innerHTML=`<span><span>سبايكك المحفوظة</span><small>سعرهم دلوقتي حوالي ${fmt(all)} جنيه</small></span>${NEXT}`;
  document.querySelectorAll('[data-lop]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lop===s.op));
- $('amt').hidden=sale;
- $('hbn').innerHTML=sale?'الحساب ده للسبايك عيار 24. لو معاك مشغولات أو جنيه دهب، <button data-d="src" style="border:0;background:none;padding:4px 0;color:var(--main);font-weight:700;text-decoration:underline">شوف عيارك بيتباع بكام</button>.':'';
- $('lgo').classList.toggle('wait',!ready);$('lgo').innerHTML=(sale?'اعرف سبايكك تتباع بكام':yes?(NEAR?'شوف محلات الرحاب':'اطلب أقرب محل ليك'):s.op==='buy'?'شوف فلوسك تجيب إيه':'ابدأ الحساب')+(yes?'':' '+NEXT);
+ document.querySelectorAll('[data-lw]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lw===s.w));
+ $('amt').hidden=sale;$('wgt').hidden=true;$('hwo').hidden=true;
+ $('lmore').textContent=sale?'أكتر من سبيكة؟ شوف التفاصيل':'جنيهات أو مشغولات؟ شوف التفاصيل';
+ $('hbn').innerHTML=sale?'معاك مشغولات أو جنيه دهب؟ <button data-d="src" style="border:0;background:none;padding:4px 0;color:var(--main);font-weight:700;text-decoration:underline">شوف عيارك بيتباع بكام</button>':'';
+ $('lgo').classList.toggle('wait',!yes&&!sale);$('lgo').innerHTML=(yes?(NEAR?'شوف محلات الرحاب':'اطلب أقرب محل ليك'):sale?'كمّل حساب البيع':s.op==='buy'?'شوف فلوسك تجيب إيه':'ابدأ الحساب')+(yes?'':' '+NEXT);
 }
 function live(){
  if(view==='type')land();
@@ -947,7 +1062,7 @@ function live(){
  if(view==='details'&&s.op==='sell'){const w=weight();$('cap').textContent=w?`سبيكة ${fmt(w,2)} جرام`:s.w==='other'?'اكتب الوزن':'لسه ما اخترتش الوزن';$('cap2').textContent=(s.comp?s.comp+' • ':'')+'عيار 24'}
  if(view==='details'&&s.op==='buy'){if($('feen')){$('feen').textContent=fmt(feeOf());
    const j=s.kind==='jewel',mine=j?num(s.feej):s.fee!=='84';
-   $('feew').textContent=mine?'ده الرقم اللي إنت كتبته.':j?'المصنعية هي أجرة تصنيع القطعة. الرقم ده تقدير من موقع «عيار» مش من محل: 5.5% من سعر الجرام، لأن المشغولات العادية مصنعيتها غالبًا بين 3% و8%. الشغل اليدوي أغلى، والمحل هو اللي بيحدد الرقم النهائي.':'المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة 10 جرام بـ '+f0(10*(num(REF.ps)+84))+' جنيه، منهم '+f0(10*num(REF.ps))+' تمن الدهب، فالباقي 840 جنيه على 10 جرام.'+(s.kind==='coin'?' مصنعية الجنيهات ممكن تختلف.':'')+' المحل هو اللي بيحدد الرقم النهائي.'}
+   $('feew').textContent=mine?'ده الرقم اللي إنت كتبته.':j?'المصنعية هي أجرة تصنيع القطعة. الرقم ده تقدير من موقع «Eldahab.org» مش من محل: 5.5% من سعر الجرام، لأن المشغولات العادية مصنعيتها غالبًا بين 3% و8%. الشغل اليدوي أغلى، والمحل هو اللي بيحدد الرقم النهائي.':'المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «Eldahab.org» مش من محل: سبيكة 10 جرام بـ '+f0(10*(num(REF.ps)+84))+' جنيه، منهم '+f0(10*num(REF.ps))+' تمن الدهب، فالباقي 840 جنيه على 10 جرام.'+(s.kind==='coin'?' مصنعية الجنيهات ممكن تختلف.':'')+' المحل هو اللي بيحدد الرقم النهائي.'}
   app.querySelectorAll('[data-set=budget]').forEach(e=>e.setAttribute('aria-pressed',num(e.dataset.v)===num(s.budget)))}
  if(view==='estimate'&&s.op==='sell'){const r=sell(),m=Math.max(r.total,r.paid),pc=r.paid?Math.abs(r.diff)/r.paid*100:0;
   $('res').innerHTML=`<p class="total">${fmt(r.total)} <small>جنيه</small></p>`+(r.paid?`<div class="cmp"><section><div><span>اشتريت بـ</span><span>${fmt(r.paid)}</span></div><b style="width:${r.paid/m*100}%"></b></section><section class="now"><div><span>هتبيع بـ</span><span>${fmt(r.total)}</span></div><b style="width:${r.total/m*100}%"></b></section></div><p class="res ${r.diff<0?'bad':'good'}"><strong>${Math.round(r.diff)===0?'لا كسبت ولا خسرت':(r.diff<0?'خسارة ':'مكسب ')+fmt(Math.abs(r.diff))+' جنيه ('+fmt(pc,1)+'%)'}</strong>${r.diff<0?`<br>عشان ترجع فلوسك، سعر بيع الجرام محتاج يوصل ${fmt(Math.ceil(r.even))} جنيه.`:''}</p>`:'<p class="res">عايز تعرف كسبت ولا خسرت؟ <button class="link" data-go="details" style="text-decoration:underline">اكتب كنت دفعت كام</button></p>');
@@ -959,7 +1074,8 @@ function live(){
   $('st').textContent=no?'كمّل بياناتك، وبعدها هيفتح واتساب وإنت تدوس إرسال.':o?(d?'هيفتح واتساب برسالتك، وإنت تدوس إرسال.':'هيفتح واتساب برسالتك. اختار تبعتها لمين، ودوس إرسال.'):!d?'واتساب هيسألك تبعت الرسالة لمين.':'الرسالة هتتفتح مع رقم المحل.'}
 }
 function info(){
- $('lprice').innerHTML=`عيار 21: ${fmt(p21())} جنيه<small>شوف كل الأسعار ${NEXT}</small>`;$('lhello').textContent=hello;
+ document.querySelectorAll('[data-pv]').forEach(e=>{const k=e.dataset.pv;e.textContent=fmt(k==='24'?num(s.ps):k==='21'?p21():10*(num(s.ps)+num(s.fee)))});
+ $('lprice').innerHTML=`عيار 21: ${fmt(p21())} جنيه<small>شوف كل الأسعار ${NEXT}</small>`;$('lhello').textContent=hello;wel();
  $('ctot').textContent=fmt(10*(num(s.ps)+num(s.fee)));$('csum').textContent=`10 × ${fmt(num(s.ps))} + ${fmt(10*num(s.fee))} مصنعية = ${fmt(10*(num(s.ps)+num(s.fee)))} جنيه`;
  const ps=num(s.ps),pb=num(s.pb),fee=num(s.fee),saga=own()?ps*31.1035/USD.oz:USD.saga,gap=saga-USD.bank;
  $('pf').innerHTML=facts([['الدولار في البنك',USD.bank.toFixed(2)+' جنيه'],['دولار الصاغة',saga.toFixed(2)+' جنيه'],['أونصة الدهب عالميًا',fmt(USD.oz,2)+' دولار']]);
@@ -972,19 +1088,20 @@ function info(){
  const gold=(num(s.z24)+num(s.z21)*21/24+num(s.z18)*18/24)*pb,net=gold+num(s.zcash)+num(s.ztrade)+num(s.zowed)-num(s.zdebt),nis=85*pb;
  $('zres').innerHTML=net>=nis?`<strong>زكاتك ${fmt(net*.025)} جنيه</strong><br>على مال صافي ${fmt(net)} جنيه.`:`<strong>${net>0?'مالك أقل من النصاب':'اكتب اللي عندك'}</strong><br>النصاب دلوقتي ${fmt(nis)} جنيه${net>0?'، ومالك الصافي '+fmt(net)+' جنيه':''}.`;
 }
-function disk(){try{localStorage.setItem(KEY,JSON.stringify({bars,ps:LIVE?num(REF.ps):(SEEN&&SEEN.ps)||0,day:new Date().toDateString()}));return true}catch{return false}}
+function disk(){try{localStorage.setItem(KEY,JSON.stringify({bars,ps:LIVE?num(REF.ps):(SEEN&&SEEN.ps)||0,day:new Date().toDateString(),calc:CALC||undefined}));return true}catch{return false}}
 function oldBars(){try{if(localStorage.getItem(KEY))return;const L=JSON.parse(localStorage.getItem('gold_last')||'null'),G=JSON.parse(localStorage.getItem('gold_bars')||'[]'),CH=['1','2.5','5','10','20','50'];
  const b=(Array.isArray(G)?G:[]).map(x=>{const B=OLDB[x&&x.b]||OLDB.btc,r=x&&x.w>0?B.bars.find(z=>z[0]===x.w):B.bars[x&&x.i];if(!r||!(x.n>0))return null;const w=String(r[0]),nm=COMP.includes(B.n)?B.n:(B.n==='جولد ايرا'?'جولد إيرا':'شركة تانية');
   return{comp:nm,w:CH.includes(w)?w:'other',other:CH.includes(w)?'':w,qty:x.n,paid:x.p>0?fmt(x.p):'',seal:'',cash:'0'}}).filter(Boolean);
  if(!b.length&&!(L&&L.s>1000))return;
  localStorage.setItem(KEY,JSON.stringify({bars:b,ps:L&&L.s>1000?L.s:0,day:L&&L.day?new Date(L.day).toDateString():''}))}catch{}}
-function visit(){oldBars();try{const o=JSON.parse(localStorage.getItem(KEY));if(o){const d=num(REF.ps)-o.ps;
-  if(d)hello=`أهلًا بيك تاني. من آخر زيارة جرام 24 ${d<0?'نزل':'زاد'} ${fmt(Math.abs(d))} جنيه.`;else if(o.day!==new Date().toDateString())hello='أهلًا بيك تاني. سعر الجرام زي ما هو من آخر زيارة.';
-  SEEN=o;hi();if(Array.isArray(o.bars))bars=o.bars.filter(b=>b&&b.comp&&weight(b)>0)}}catch{}disk()}
+function visit(){oldBars();try{const o=JSON.parse(localStorage.getItem(KEY));let v=null;try{v=JSON.parse(sessionStorage.getItem('gold_prev'))}catch{}
+  if(!v||typeof v!=='object'){v={back:!!o,ps:o&&o.ps>1000?o.ps:0};try{sessionStorage.setItem('gold_prev',JSON.stringify(v))}catch{}}SEEN=v;{const q=+new URLSearchParams(location.search).get('was');if(q>1000)SEEN={back:true,ps:q}}
+  if(o){if(o.calc>0)CALC=+o.calc;if(Array.isArray(o.bars))bars=o.bars.filter(b=>b&&weight(b)>0)}
+  if(!CALC){const C=JSON.parse(localStorage.getItem('gold_calc')||'null');if(C&&C.amount>0)CALC=+C.amount}}catch{}disk()}
 function fill(){document.querySelectorAll('[data-n]').forEach(e=>{if(e!==document.activeElement&&e.id!=='msg')e.value=s[e.dataset.n]})}
 function render(){const h=view==='type';$('hv').hidden=!h;$('hd').hidden=app.hidden=h;document.body.classList.toggle('at-land',h);app.innerHTML=V[view]();
  fill();info();live();translate()}
-function route(first){let v=location.hash.slice(1);if(!V[v])v='type';if((v==='details'||v==='estimate')&&!s.op||v==='shop'&&!s.done){location.replace('#type');v='type'}if((v==='estimate'||v==='shop')&&!valid()){location.replace('#details');v='details'}if(v==='shop'&&!NEAR){location.replace('#ask');v='ask'}if(v==='estimate')s.done=true;if(v!=='details')s.edit=false;view=v;render();if(!first){scrollTo(0,0);(v==='type'?$('hv'):app).querySelector('h1').focus({preventScroll:true})}}
+function route(first){let v=location.hash.slice(1);if(!V[v])v='type';if((v==='details'||v==='estimate')&&!s.op||v==='shop'&&!s.done){location.replace('#type');v='type'}if((v==='estimate'||v==='shop')&&!valid()){location.replace('#details');v='details'}if(v==='shop'&&!NEAR){location.replace('#ask');v='ask'}if(v==='estimate'){s.done=true;if(s.op==='buy')keep(num(s.budget))}if(v!=='details')s.edit=false;view=v;render();if(!first){scrollTo(0,0);(v==='type'?$('hv'):app).querySelector('h1').focus({preventScroll:true})}}
 const go=v=>{if(location.hash==='#'+v)route();else location.hash=v};
 
 function start(d){
@@ -993,9 +1110,14 @@ function start(d){
  if(d&&d.v===4)s={...s,...d};
  addEventListener('hashchange',()=>route());
  document.addEventListener('input',e=>{const k=e.target.dataset.n;if(!k)return;if(SEP.includes(k))group(e.target);s[k]=e.target.value;if(e.target.id==='hb'&&!s.op&&num(s.budget))s.op='buy';if(k!=='msg'&&k[0]!=='z')s.msg=null;info();clear();$('lerr').textContent='';live();translate()});
- document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.money input')){e.preventDefault();e.target.blur();if(e.target.id!=='hb')app.querySelector('[data-a=calc]')?.click()}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('wopen').checked=false;if(e.key==='Enter'&&e.target.matches('.money input')){e.preventDefault();e.target.blur();if(e.target.id!=='hb')app.querySelector('[data-a=calc]')?.click()}});
  document.addEventListener('change',e=>{const k=e.target.dataset.n;if(['paid','budget','fee','feej','cash','pb','ps'].includes(k)){s[k]=num(s[k])?fmt(num(s[k]),2):(k==='fee'||k==='cash'?'0':k in REF?REF[k]:'');e.target.value=s[k];info();if(k in REF&&(view==='estimate'||view==='type'))render();else{live();translate()}}});
  document.addEventListener('click',e=>{const x=e.target.closest('button');if(e.target.tagName==='DIALOG')e.target.close();if(!x)return;const D=x.dataset;
+  if('wclose' in D)$('wopen').checked=false;
+  if('wshop' in D){$('wopen').checked=false;s={...s,...BLANK,op:'buy',budget:fmt(CALC),kind:'bar',done:true,quick:true};go(NEAR?'shop':'ask');return}
+  if(x.matches('.wl .wa')){window.open('https://wa.me/?text='+encodeURIComponent('https://eldahab.org/'),'_blank','noopener');return}
+  if(x.matches('.wl .inst')){const p=DEFER;DEFER=null;inst();if(p)p.prompt();return}
+  if(x.matches('.wl .yes')){alertOn(x);return}
   if(D.op){s.op=D.op;s.msg=null;go('details')}
   else if(D.go){if(D.go==='ask'){s.msg=null;if(view==='type'&&s.op==='buy'&&quick().g>0)s.kind='bar'}gone=null;go(D.go)}
   else if(D.d){fill();info();$(D.d).showModal()}
@@ -1003,7 +1125,9 @@ function start(d){
   else if(D.a==='edit'){s.edit=true;render();$('budget').focus()}
   else if(D.set){if(D.set==='shop'&&(D.v==='x')!==(s.shop==='x'))s.msg=null;s[D.set]=D.v;if(D.set==='budget')s.edit=true;if(D.set==='shop')s.phone='';else s.msg=null;render();(D.v==='other'?$('other'):app.querySelector(`[data-set="${D.set}"][data-v="${D.v}"]`)).focus({preventScroll:true})}
   else if(D.a==='calc'){s.quick=false;if(valid())go('estimate');else check()}
+  else if(D.lop==='sell'){s.op='sell';s.msg=null;$('lerr').textContent='';go('details')}
   else if(D.lop){s.op=D.lop;s.msg=null;$('lerr').textContent='';live()}
+  else if(D.lw){s.w=D.lw;s.msg=null;$('lerr').textContent='';live();if(s.w==='other')$('hw').focus()}
   else if(D.a==='land'){if(!s.op)$('lerr').textContent='اختار عايز تشتري ولا تبيع.';else if(s.op==='buy'&&!num(s.budget)){$('lerr').textContent='اكتب معاك كام الأول.';$('hb').focus()}else if(s.op==='sell')go('details');else if(!(quick().g>0))$('hb').focus();else{s.kind='bar';s.done=s.quick=true;s.msg=null;go(NEAR?'shop':'ask')}}
   else if(D.a==='full')go('details');
   else if(D.a==='add'){s={...s,...BLANK,op:'sell'};go('details')}
@@ -1021,20 +1145,25 @@ function start(d){
   else if(D.a==='again'){s={...s,...BLANK};go('type')}
   translate();
  });
+ const stamp=()=>{const d=new Date(),h=d.getHours();return (h%12||12)+':'+String(d.getMinutes()).padStart(2,'0')+(h<12?' صباحًا':' مساءً')};
+ const refresh=b=>{b&&b.classList.add('spin');Promise.all([pull(),new Promise(r=>setTimeout(r,800))]).then(()=>{b&&b.classList.remove('spin');document.querySelectorAll('[data-t]').forEach(t=>t.textContent=stamp());translate()})};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-rf]');if(b)refresh(b);if(e.target.closest('.menu button')||!e.target.closest('.nav'))document.querySelectorAll('.mnc').forEach(c=>c.checked=false)});setInterval(()=>refresh(document.querySelector('[data-rf]')),300000);
  document.querySelector('[data-skip]').addEventListener('click',e=>{e.preventDefault();(view==='type'?$('hv'):app).querySelector('h1').focus()});
  document.querySelectorAll('dialog').forEach(e=>{const h=e.querySelector('h2');h.id=h.id||e.id+'t';e.setAttribute('aria-labelledby',h.id)});
  document.addEventListener('click',e=>{if(e.target.closest('#wa.wait')){e.preventDefault();miss(...lack());translate()}});
  $('qa').innerHTML=QA.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');$('fq').innerHTML=QA.map(([q,a])=>`<h3>${q}</h3><p>${a}</p>`).join('');
- route(true);started=true;
+ $('wx').addEventListener('change',e=>{try{sessionStorage.setItem('gold_wx',e.target.checked?'1':'')}catch{}});
+ document.querySelectorAll('[name=hw]').forEach(e=>e.addEventListener('change',alertDraw));{const t=PT.indexOf(pushIs());if(t>0)$('hw'+t).checked=true}
+ route(true);started=true;inst();alertDraw();
 }
-let started=false;
 window.__ayarNear=()=>{if(!started)return;if(document.activeElement&&document.activeElement.matches('input,textarea,select')){live();translate()}else render()};
-(function(){if(!window.fetch)return;fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};
- const mine=started&&own();if(!seed(L))return;try{localStorage.setItem('gold_price',JSON.stringify(L))}catch{}
- if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();hi();if(started){disk();faq();const y=scrollY;if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live();translate()}scrollTo(0,y)}}).catch(()=>{})})();
+function pull(){if(!window.fetch)return Promise.resolve();return fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};
+ const g=JSON.stringify([L.k24,L.k21,L.k18,L.usd,L.oz,L.srcTime]);if(g===pull.sig)return;const mine=started&&own();if(!seed(L))return;pull.sig=g;try{localStorage.setItem('gold_price',JSON.stringify(L))}catch{}
+ if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();if(started){disk();faq();const y=scrollY;if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live();translate()}scrollTo(0,y)}}).catch(()=>{})}
+pull();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({...s,name:'',uphone:'',msg:null,v:4}));
-hot?.ready?hot.ready(start):start(hot?.data);
+let ran=false;const boot=d=>{if(!ran){ran=true;start(d)}};if(hot?.ready){hot.ready(boot);setTimeout(()=>boot(),1500)}else boot(hot?.data);
 }
 </script>
 </body>
