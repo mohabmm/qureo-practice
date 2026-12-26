@@ -1095,7 +1095,7 @@ function oldBars(){try{if(localStorage.getItem(KEY))return;const L=JSON.parse(lo
  if(!b.length&&!(L&&L.s>1000))return;
  localStorage.setItem(KEY,JSON.stringify({bars:b,ps:L&&L.s>1000?L.s:0,day:L&&L.day?new Date(L.day).toDateString():''}))}catch{}}
 function visit(){oldBars();try{const o=JSON.parse(localStorage.getItem(KEY));let v=null;try{v=JSON.parse(sessionStorage.getItem('gold_prev'))}catch{}
-  if(!v||typeof v!=='object'){v={back:!!o,ps:o&&o.ps>1000?o.ps:0};try{sessionStorage.setItem('gold_prev',JSON.stringify(v))}catch{}}SEEN=v;
+  if(!v||typeof v!=='object'){v={back:!!o,ps:o&&o.ps>1000?o.ps:0};try{sessionStorage.setItem('gold_prev',JSON.stringify(v))}catch{}}SEEN=v;{const q=+new URLSearchParams(location.search).get('was');if(q>1000)SEEN={back:true,ps:q}}
   if(o){if(o.calc>0)CALC=+o.calc;if(Array.isArray(o.bars))bars=o.bars.filter(b=>b&&weight(b)>0)}
   if(!CALC){const C=JSON.parse(localStorage.getItem('gold_calc')||'null');if(C&&C.amount>0)CALC=+C.amount}}catch{}disk()}
 function fill(){document.querySelectorAll('[data-n]').forEach(e=>{if(e!==document.activeElement&&e.id!=='msg')e.value=s[e.dataset.n]})}
