@@ -903,7 +903,7 @@ let hello='',bars=[],gone=null,SEEN=null,CALC=0,DEFER=null,started=false;
 const faq=()=>{for(const e of [$('qa').querySelector('p'),$('fq').querySelector('p')])if(e)e.textContent=QA[0][1]};
 const change=()=>SEEN&&SEEN.back&&SEEN.ps>1000&&LIVE?num(REF.ps)-SEEN.ps:0;
 const calcOf=B=>{const k=s.kind,b=s.budget;s.kind='bar';s.budget=String(B);const r=buy();s.kind=k;s.budget=b;return r};
-const keep=B=>{if(B>0&&B!==CALC){CALC=B;if(started)disk()}};
+const keep=B=>{if(B>0&&B!==CALC){CALC=B;if(started){disk();budSync()}}};
 const W=(k,v)=>document.querySelectorAll('[data-w='+k+']').forEach(e=>{if(WSIG[k]!==v||!e.firstChild)e.textContent=v;});const WSIG={};
 function wel(){const d=change(),a=Math.abs(d),dn=d<0,B=document.querySelector('.wban'),G=document.querySelector('.wbadge'),c=CALC?calcOf(CALC):null,has=!!c&&c.g>0,sig=[d,has].join();
  if(wel.sig!==sig){wel.sig=sig;B.hidden=G.hidden=!d;let x='';try{x=sessionStorage.getItem('gold_wx')||''}catch{}$('wx').checked=!!d&&x==='1';
@@ -913,19 +913,36 @@ function wel(){const d=change(),a=Math.abs(d),dn=d<0,B=document.querySelector('.
  if(!has){$('wopen').checked=false;return}
  const p=num(s.ps),f=num(s.fee),o={bud:fmt(CALC),g:fmt(c.g,2)+' جرام',it:c.it.map(([z,n])=>name(z)+(n>1?' × '+n:'')).join(' + '),cost:fmt(c.cost),left:fmt(CALC-Math.round(c.cost)),ps:fmt(p)+' جنيه',fee:fmt(f,2)+' للجرام',mul:fmt(c.g,2)+' جرام × '+fmt(p+f,2),tot:fmt(c.cost)+' جنيه'};
  for(const k in o){W(k,o[k]);WSIG[k]=o[k]}}
-const PT=['09:00','13:00','20:00'],pushCan=()=>{return false;try{return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&Notification.permission!=='denied'&&/(^|\.)eldahab\.org$/i.test(location.hostname)}catch{return false}};
+const PT=['09:00','13:00','20:00'],FEE=84,INAPP=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|; wv\)/i.test(navigator.userAgent),pushCan=()=>{try{return !INAPP&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&'caches' in window&&Notification.permission!=='denied'&&/(^|\.)eldahab\.org$/i.test(location.hostname)}catch{return false}};
 const b64=b=>{const p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
-const pushIs=()=>{try{return Notification.permission==='granted'&&localStorage.getItem('gold_push_daily')==='1'?localStorage.getItem('gold_push_t')||'09:00':''}catch{return ''}};
+const JS={headers:{'Content-Type':'application/json'}},post=o=>fetch('/api/push',{method:'POST',...JS,body:JSON.stringify(o)});
+const budIs=()=>{try{return +localStorage.getItem('gold_bud')>0}catch{return false}};
+const budPut=()=>caches.open('gold-bud').then(c=>c.put('/__bud',new Response(JSON.stringify({b:CALC,fee:FEE,u:location.pathname}),JS)));
+const budDel=()=>{try{localStorage.removeItem('gold_bud')}catch{}return caches.delete('gold-bud').catch(()=>{})};
+const zakIs=()=>{try{return !!JSON.parse(localStorage.getItem('gold_zak'))}catch{return false}};
+const zDaily=on=>caches.open('gold-zak').then(c=>c.match('/__zak').then(m=>m?m.json():null).then(o=>o?c.put('/__zak',new Response(JSON.stringify({...o,daily:on}),JS)):0)).catch(()=>{});
+const pushIs=()=>{try{return Notification.permission==='granted'&&localStorage.getItem('gold_push_daily')==='1'&&localStorage.getItem('gold_push_was')&&budIs()?localStorage.getItem('gold_push_t')||'09:00':''}catch{return ''}};
+const budSync=()=>{try{if(!pushCan()||!pushIs()||!(CALC>0))return;localStorage.setItem('gold_bud',String(CALC));budPut().catch(()=>{})}catch{}};
+function budCheck(){try{if(!budIs())return;if(!pushCan()||!pushIs()){budDel().then(alertDraw);return}
+ navigator.serviceWorker.getRegistration('/').then(R=>R?R.pushManager.getSubscription():null).then(sub=>{if(sub)budSync();else return budDel().then(alertDraw)}).catch(()=>{})}catch{}}
 function alertDraw(){const y=document.querySelector('.wl .yes'),ok=pushCan(),t=PT[[0,1,2].find(i=>$('hw'+i).checked)||0],on=ok&&pushIs()===t;
  document.querySelector('.wl .stabs label:nth-child(2)').hidden=document.querySelector('.wl .p1').hidden=!ok;document.querySelector('.wl .stabs').style.gridTemplateColumns=ok?'':'repeat(3,minmax(0,1fr))';if(!ok&&$('wt1').checked)$('wt0').checked=true;
  y.setAttribute('aria-pressed',on);const i=y.querySelector('svg');if(on&&!i)y.insertAdjacentHTML('afterbegin',OK);if(!on&&i)i.remove();y.style.cssText=on?'display:flex;align-items:center;justify-content:center;gap:8px':''}
-async function alertOn(y){const t=PT[[0,1,2].find(i=>$('hw'+i).checked)||0];if(y.disabled||pushIs()===t)return;y.disabled=true;
- try{const k=await (await fetch('/api/push?a=key',{cache:'no-store'})).json();if(!k||!k.ready||!k.key)throw 0;
+async function alertOn(y){const t=PT[[0,1,2].find(i=>$('hw'+i).checked)||0];if(y.disabled)return;if(pushIs()===t)return alertOff(y);y.disabled=true;const was=budIs();
+ try{if(!(CALC>0)||calcOf(CALC).g<=0)throw 0;
   if(await Notification.requestPermission()!=='granted')throw 0;
+  const k=await (await fetch('/api/push?a=key',{cache:'no-store'})).json();if(!k||!k.ready||!k.key)throw 0;
   await navigator.serviceWorker.register('/gold-sw.js',{scope:'/'});const R=await navigator.serviceWorker.ready;
   let sub=await R.pushManager.getSubscription();const had=!!sub;if(!sub)sub=await R.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k.key)});
-  const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'sub',sub:sub.toJSON(),first:!had,daily:true,t})});if(!r.ok)throw 0;
-  localStorage.setItem('gold_push_daily','1');localStorage.setItem('gold_push_t',t);localStorage.setItem('gold_push_was','1')}catch{}
+  await budPut();
+  const r=await post({a:'sub',sub:sub.toJSON(),first:!had,daily:true,t});if(!r.ok)throw 0;
+  localStorage.setItem('gold_bud',String(CALC));localStorage.setItem('gold_push_daily','1');localStorage.setItem('gold_push_t',t);localStorage.setItem('gold_push_was','1');if(zakIs())await zDaily(true)}catch{if(!was)await budDel()}
+ y.disabled=false;alertDraw()}
+async function alertOff(y){y.disabled=true;
+ try{const R=await navigator.serviceWorker.getRegistration('/'),sub=R?await R.pushManager.getSubscription():null;
+  if(sub){const ep=sub.endpoint,z=zakIs(),r=await post(z?{a:'daily',endpoint:ep,on:false}:{a:'unsub',endpoint:ep});if(!r.ok&&!(z&&r.status===404))throw 0;
+   if(z){localStorage.setItem('gold_push_daily','0');await zDaily(false)}else await sub.unsubscribe()}
+  localStorage.removeItem('gold_push_was');await budDel()}catch{}
  y.disabled=false;alertDraw()}
 function inst(){const b=document.querySelector('.wl .inst');b.hidden=b.nextElementSibling.hidden=!DEFER}
 addEventListener('beforeinstallprompt',e=>{if(!['/','/index.html'].includes(location.pathname))return;e.preventDefault();DEFER=e;if(started)inst()});addEventListener('appinstalled',()=>{DEFER=null;if(started)inst()});
@@ -1154,7 +1171,8 @@ function start(d){
  $('qa').innerHTML=QA.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');$('fq').innerHTML=QA.map(([q,a])=>`<h3>${q}</h3><p>${a}</p>`).join('');
  $('wx').addEventListener('change',e=>{try{sessionStorage.setItem('gold_wx',e.target.checked?'1':'')}catch{}});
  document.querySelectorAll('[name=hw]').forEach(e=>e.addEventListener('change',alertDraw));{const t=PT.indexOf(pushIs());if(t>0)$('hw'+t).checked=true}
- route(true);started=true;inst();alertDraw();
+ route(true);started=true;inst();alertDraw();budCheck();
+ if(/[?&]src=pushb(&|$)/.test(location.search)&&CALC&&calcOf(CALC).g>0)$('wopen').checked=true;
 }
 window.__ayarNear=()=>{if(!started)return;if(document.activeElement&&document.activeElement.matches('input,textarea,select')){live();translate()}else render()};
 function pull(){if(!window.fetch)return Promise.resolve();return fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};
