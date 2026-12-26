@@ -1231,6 +1231,7 @@ body.d3 #d2mine,body.d3 #back,body.d3 #d2ownx,body.d3 #d2steps{display:none!impo
 #d3app .btn,#d3box .btn{flex:none!important;max-width:100%!important;cursor:pointer!important}
 #d3app .card+.acts{margin-top:0!important}
 #d3app [hidden],#d3box [hidden],#d3box[hidden],#d3mine[hidden]{display:none!important}
+#d3box .d3in{color:var(--main)!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:4px!important;padding:4px 0!important}
 </style>
 </head>
 <body>
@@ -3447,7 +3448,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
       : '<p>'+L("المبلغ ده أقل من أصغر سبيكة، وهي حوالي ","That's less than the smallest bar, about ")+nf(q.min)+L(" جنيه."," EGP.")+'</p>';
     Array.prototype.forEach.call(box.querySelectorAll("[data-lop]"),function(e){ e.setAttribute("aria-pressed",String(e.getAttribute("data-lop")===s.op)); });
     $("d3amt").hidden=sale;
-    $("d3hbn").innerHTML= sale ? L("الحساب ده للسبايك عيار 24. لو معاك مشغولات أو جنيه دهب، ","This works for 24K bars. If you have jewellery or a gold pound, ")+'<a href="#d2price" class="link" data-a="src" style="display:inline!important;padding:0!important;min-height:0!important;text-decoration:underline!important">'+L("شوف عيارك بيتباع بكام","see what your karat sells for")+'</a>.' : "";
+    $("d3hbn").innerHTML= sale ? L("الحساب ده للسبايك عيار 24. لو معاك مشغولات أو جنيه دهب، ","This works for 24K bars. If you have jewellery or a gold pound, ")+'<a href="#d2price" class="d3in" data-a="src">'+L("شوف عيارك بيتباع بكام","see what your karat sells for")+'</a>.' : "";
     var lg=$("d3lgo"); lg.classList.toggle("wait",!(sale||yes));
     lg.innerHTML=(sale?L("اعرف سبايكك تتباع بكام","See what your bars sell for"):yes?(r?L("شوف محلات الرحاب","See Rehab shops"):L("اطلب أقرب محل ليك","Ask for your nearest shop")):s.op==="buy"?L("شوف فلوسك تجيب إيه","See what your money buys"):L("ابدأ الحساب","Start"))+(yes?"":" "+NEXT);
     mineSync();
