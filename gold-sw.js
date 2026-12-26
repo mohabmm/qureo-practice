@@ -38,10 +38,26 @@ function zMatch(z, date){
 }
 function zRead(){ return caches.open("gold-zak").then(function(c){ return c.match("/__zak"); }).then(function(m){ return m ? m.json() : null; }).catch(function(){ return null; }); }
 function zWrite(o){ return caches.open("gold-zak").then(function(c){ return c.put("/__zak", new Response(JSON.stringify(o), {headers: {"Content-Type": "application/json"}})); }).catch(function(){}); }
+// تنبيه «فلوسك بقت تجيب كام جرام»: الصفحة بتحفظ المبلغ هنا (gold-bud)، والحسبة هي هي حسبة الصفحة (سبايك عيار 24، مصنعية ودمغة للجرام)
+function bRead(){ return caches.open("gold-bud").then(function(c){ return c.match("/__bud"); }).then(function(m){ return m ? m.json() : null; }).catch(function(){ return null; }); }
+function budG(B, ps, fee){
+  var per = ps + fee, raw = ps ? B / per : 0, g = Math.floor(raw * 2 + 1e-9) / 2;
+  if (g % 1 && g < 2.5) g -= .5;
+  return g;
+}
+function budMsg(bd, j){
+  try{
+    if (!bd || !(bd.b > 0) || !j || !j.ok || !j.k24 || !(j.k24.sell > 1000)) return null;
+    var g = budG(Number(bd.b), Math.round(j.k24.sell), bd.fee >= 0 ? Number(bd.fee) : 84);
+    if (!(g > 0)) return null;
+    var u = typeof bd.u === "string" && /^\/[A-Za-z0-9._\/-]*$/.test(bd.u) && bd.u.indexOf("//") < 0 ? bd.u.slice(1) : "";
+    return {body: "الـ " + fmtN(bd.b) + " جنيه بتوعك بقت تجيب " + g.toLocaleString("en-US", {maximumFractionDigits: 2}) + " جرام دهب عيار 24.\nجرام عيار 24: " + fmtN(j.k24.sell) + " جنيه\nدوس تشوف الحسبة بسعر النهارده.", url: self.registration.scope + u + "?src=pushb"};
+  }catch(e){ return null; }
+}
 self.addEventListener("push", function(e){
   var base = self.registration.scope.replace(/\/gold\/$/, "/");
   var got = Promise.race([fetch(base + "api/gold", {cache:"no-store"}).then(function(r){ return r.json(); }), new Promise(function(ok){ setTimeout(function(){ ok(null); }, 6000); })]);
-  e.waitUntil(Promise.all([got.catch(function(){ return null; }), zRead()]).then(function(a){
+  e.waitUntil(Promise.all([got.catch(function(){ return null; }), zRead(), bRead()]).then(function(a){
     var j = a[0], zs = a[1] || {}, now = new Date(), day = calParts(now, "g").k, jobs = [];
     // اللي مختار الزكاة بس: أي إشارة قريبة من ميعاده تبقى هي التذكير (لو تقويم الموبايل فرق يوم عن السيرفر)
     var zDue = !!zs.z && zs.shown !== day && (zMatch(zs.z, now) || (zs.daily === false && (zMatch(zs.z, new Date(now.getTime() - 864e5)) || zMatch(zs.z, new Date(now.getTime() + 864e5)))));
@@ -53,8 +69,10 @@ self.addEventListener("push", function(e){
     if (zs.daily !== false || !zDue) {
       var body = "دوس تشوف سعر النهارده، وحسبتك وسبايكك بقت بكام.";
       if (j && j.ok && j.k24 && j.k21) body = "جرام عيار 21: " + fmtN(j.k21.sell) + " جنيه\nجرام عيار 24: " + fmtN(j.k24.sell) + " جنيه\nدوس تشوف حسبتك وسبايكك بقت بكام.";
+      var bm = budMsg(a[2], j);
       hit("push_shown");
-      jobs.push(self.registration.showNotification("سعر الدهب النهارده", {body: body, icon: "/gold/icon-192.png", badge: "/gold/icon-192.png", tag: "gold-daily", data: {url: self.registration.scope + "?src=push"}, dir: "rtl", lang: "ar"}));
+      if (bm) hit("pushb_shown");
+      jobs.push(self.registration.showNotification("سعر الدهب النهارده", {body: bm ? bm.body : body, icon: "/gold/icon-192.png", badge: "/gold/icon-192.png", tag: "gold-daily", data: {url: bm ? bm.url : self.registration.scope + "?src=push"}, dir: "rtl", lang: "ar"}));
     }
     return Promise.all(jobs);
   }));
