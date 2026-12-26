@@ -584,8 +584,8 @@ const EN=Object.fromEntries(`عيار=>Ayar
 المصنعية لكل جرام بالجنيه=>Making charge per gram in EGP
 ده الرقم اللي إنت كتبته.=>This is the figure you entered.
 المصنعية هي أجرة تصنيع القطعة. الرقم ده تقدير من موقع «عيار» مش من محل: 5.5% من سعر الجرام، لأن المشغولات العادية مصنعيتها غالبًا بين 3% و8%. الشغل اليدوي أغلى، والمحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of crafting the piece. This figure is Ayar's estimate, not a shop's: 5.5% of the gram price, because ordinary jewellery is usually between 3% and 8%. Handmade work costs more, and the shop sets the final figure.
-المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة 10 جرام بـ 65,090 جنيه، منهم 64,250 تمن الدهب، فالباقي 840 جنيه على 10 جرام. المحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of making and hallmarking the piece. This figure is Ayar's estimate, not a shop's: a 10 gram bar costs 65,090 EGP, of which 64,250 is gold, leaving 840 EGP over 10 grams. The shop sets the final figure.
-المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة 10 جرام بـ 65,090 جنيه، منهم 64,250 تمن الدهب، فالباقي 840 جنيه على 10 جرام. مصنعية الجنيهات ممكن تختلف. المحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of making and hallmarking the piece. This figure is Ayar's estimate, not a shop's: a 10 gram bar costs 65,090 EGP, of which 64,250 is gold, leaving 840 EGP over 10 grams. Gold pounds may differ. The shop sets the final figure.
+المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة # جرام بـ # جنيه، منهم # تمن الدهب، فالباقي # جنيه على # جرام. المحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of making and hallmarking the piece. This figure is Ayar's estimate, not a shop's: a $1 gram bar costs $2 EGP, of which $3 is gold, leaving $4 EGP over $5 grams. The shop sets the final figure.
+المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة # جرام بـ # جنيه، منهم # تمن الدهب، فالباقي # جنيه على # جرام. مصنعية الجنيهات ممكن تختلف. المحل هو اللي بيحدد الرقم النهائي.=>The making charge is the cost of making and hallmarking the piece. This figure is Ayar's estimate, not a shop's: a $1 gram bar costs $2 EGP, of which $3 is gold, leaving $4 EGP over $5 grams. Gold pounds may differ. The shop sets the final figure.
 شوف هتجيب إيه=>See what you get
 اكتب الميزانية.=>Enter your budget.
 اختار نوع الدهب.=>Choose a type of gold.
@@ -665,7 +665,7 @@ const EN=Object.fromEntries(`عيار=>Ayar
 دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. دلوقتي أعلى من البنك بـ # جنيه (#%).=>The gold-market dollar is the dollar rate built into Egypt's gold price. It is $1 EGP above the bank ($2%).
 دولار الصاغة هو سعر الدولار اللي محسوب جوه سعر الدهب في مصر. دلوقتي أقل من البنك بـ # جنيه (#%).=>The gold-market dollar is the dollar rate built into Egypt's gold price. It is $1 EGP below the bank ($2%).
 الحسابات كلها ماشية على السعر اللي كتبته.=>Everything now uses the price you entered.
-سعر الشراء والبيع والدولار آخر تحديث #:# مساءً. الأسعار مش بتتحدث تلقائيًا وإنت فاتح الصفحة، فلو معاك سعر أحدث اكتبه.=>Buying, selling and dollar prices last updated $1:$2 PM. Prices don't update while the page is open, so if you have a newer price, enter it.
+سعر الشراء والدولار آخر تحديث 6:29 مساءً. سعر البيع من eDahab مساء 24 ديسمبر 2026. الأسعار مش بتتحدث تلقائيًا، فلو معاك سعر أحدث اكتبه.=>Buying price and dollar last updated at 6:29 pm. Selling price from eDahab, evening of 24 December 2026. Prices do not update by themselves, so enter a newer one if you have it.
 بمصنعية ودمغة # جنيه للجرام في كل الأوزان. الأوزان الصغيرة غالبًا مصنعيتها أعلى.=>With a making charge of $1 EGP per gram for every weight. Small weights usually cost more to make.
 زكاتك # جنيه=>Your zakat is $1 EGP
 على مال صافي # جنيه.=>on net wealth of $1 EGP.
@@ -766,8 +766,12 @@ const f0=n=>Math.round(n).toLocaleString('en-US');
 function seed(L){if(!L||!L.k24||!(L.k24.sell>1000)||!(L.k24.buy>1000))return false;REF.ps=f0(L.k24.sell);REF.pb=f0(L.k24.buy);P21=L.k21&&L.k21.sell>1000?L.k21.sell:Math.floor(L.k24.sell*21/24);B21=L.k21&&L.k21.buy>1000?L.k21.buy:0;if(L.usd&&L.usd.bank>10)USD.bank=L.usd.bank;if(L.oz>500)USD.oz=L.oz;if(L.usd&&L.usd.gold>10)USD.saga=L.usd.gold;LIVE=L;return true}
 try{seed(JSON.parse(localStorage.getItem('gold_price')))}catch{}
 const CAIRO=d=>{try{return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'long'}).format(d)}catch{return ''}};
-const DAYTXT=()=>LIVE&&LIVE.at?CAIRO(new Date(LIVE.at)):CAIRO(new Date());
-const WHEN=()=>'سعر الشراء والبيع والدولار آخر تحديث '+(LIVE&&LIVE.srcTime?LIVE.srcTime:DAYTXT())+'. الأسعار مش بتتحدث تلقائيًا وإنت فاتح الصفحة، فلو معاك سعر أحدث اكتبه.';
+const DAYTXT=()=>{const m=LIVE&&LIVE.srcTime&&LIVE.srcTime.match(/(\d{1,2}) ([^\s،]+)،/);return m?m[1]+' '+m[2]:LIVE&&LIVE.at?CAIRO(new Date(LIVE.at)):CAIRO(new Date())};
+const ENW={'السبت':'Saturday','الأحد':'Sunday','الاثنين':'Monday','الإثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December','مساءً':'PM','مساء':'PM','صباحًا':'AM','صباحا':'AM'};
+const ent=t=>t.replace(/،/g,',').replace(/[؀-ۿ]+/g,w=>ENW[w]??w);
+const reg=(a,e)=>{const k=a.replace(NUM,'#');if(EN[k]===undefined&&!AR.test(e))EN[k]=e;return a};
+const WHEN=()=>{const t=LIVE&&LIVE.srcTime?LIVE.srcTime:DAYTXT();return reg('سعر الشراء والبيع والدولار آخر تحديث '+t+'. الأسعار مش بتتحدث تلقائيًا، فلو معاك سعر أحدث اكتبه.','Buying, selling and dollar prices last updated '+ent(t)+'. Prices do not update by themselves, so enter a newer one if you have it.')};
+const HINT=()=>reg('سبايك عيار 24 بالمصنعية، بسعر '+DAYTXT()+'.','24K bars, making charge included, at the '+ent(DAYTXT())+' price.');
 let NEAR=true;
 (function(){try{const q=new URLSearchParams(location.search),g=q.get('geo');if(q.get('shop')==='1')sessionStorage.setItem('gold_shop','1');
  const ad=sessionStorage.getItem('gold_shop')==='1'||localStorage.getItem('gold_src1')==='gads';
@@ -811,7 +815,9 @@ function group(e){
  const o=a.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+$)/g,',')+(r.length?'.'+r.join('').slice(0,2):'');
  if(o===v)return;e.value=o;let i=o.length;while(right>0&&i>0)if(o[--i]!==',')right--;if(o[i-1]===',')i--;e.setSelectionRange(i,i);
 }
-let hello='',bars=[],gone=null;
+let hello='',bars=[],gone=null,SEEN=null;
+const hi=()=>{const o=SEEN;hello='';if(!o||!LIVE||!(o.ps>1000))return;const d=num(REF.ps)-o.ps;if(d)hello=`أهلًا بيك تاني. من آخر زيارة جرام 24 ${d<0?'نزل':'زاد'} ${fmt(Math.abs(d))} جنيه.`;else if(o.day!==new Date().toDateString())hello='أهلًا بيك تاني. سعر الجرام زي ما هو من آخر زيارة.'};
+const faq=()=>{for(const e of [$('qa').querySelector('p'),$('fq').querySelector('p')])if(e)e.textContent=QA[0][1]};
 const BAR=['comp','w','other','qty','paid','seal','cash'],pick=()=>Object.fromEntries(BAR.map(k=>[k,s[k]]));
 const kept=()=>{const j=JSON.stringify(pick());return bars.findIndex(b=>JSON.stringify(b)===j)};
 const weight=(x=s)=>x.w==='other'?num(x.other):num(x.w);
@@ -927,7 +933,7 @@ function check(){
 function land(){
  const sale=s.op==='sell',q=!sale&&num(s.budget)?quick():null,yes=q&&q.g>0,ready=sale||yes;
  $('quick').hidden=!q;$('lmore').hidden=!yes;$('lact').className=yes?'pairs':'';$('lask').className=yes?'btn o':'link';$('lask').hidden=yes&&!NEAR;$('lask').textContent=yes?'أنا في منطقة تانية':'مش من القاهرة؟ اطلب أقرب محل ليك';
- if(q)$('quick').innerHTML=yes?`<span>فلوسك تجيب حوالي</span><strong>${fmt(q.g,2)} جرام سبايك</strong><div>${q.it.map(([z,n])=>`<span>${name(z)}</span>${n>1?' × '+n:''}`).join(' + ')}</div><p>هتدفع ${fmt(q.cost)}، ويتبقى ${fmt(num(s.budget)-Math.round(q.cost))} جنيه.</p><p class="hint">سبايك عيار 24 بالمصنعية، بسعر ${DAYTXT()}.</p>`:`<p>المبلغ ده أقل من أصغر قطعة، وهي حوالي ${fmt(q.min)} جنيه.</p>`;
+ if(q)$('quick').innerHTML=yes?`<span>فلوسك تجيب حوالي</span><strong>${fmt(q.g,2)} جرام سبايك</strong><div>${q.it.map(([z,n])=>`<span>${name(z)}</span>${n>1?' × '+n:''}`).join(' + ')}</div><p>هتدفع ${fmt(q.cost)}، ويتبقى ${fmt(num(s.budget)-Math.round(q.cost))} جنيه.</p><p class="hint">${HINT()}</p>`:`<p>المبلغ ده أقل من أصغر قطعة، وهي حوالي ${fmt(q.min)} جنيه.</p>`;
  const all=bars.reduce((a,b)=>a+sell(b).total,0);$('lmine').hidden=!bars.length;
  $('lmine').innerHTML=`<span><span>سبايكك المحفوظة</span><small>سعرهم دلوقتي حوالي ${fmt(all)} جنيه</small></span>${NEXT}`;
  document.querySelectorAll('[data-lop]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.lop===s.op));
@@ -941,7 +947,7 @@ function live(){
  if(view==='details'&&s.op==='sell'){const w=weight();$('cap').textContent=w?`سبيكة ${fmt(w,2)} جرام`:s.w==='other'?'اكتب الوزن':'لسه ما اخترتش الوزن';$('cap2').textContent=(s.comp?s.comp+' • ':'')+'عيار 24'}
  if(view==='details'&&s.op==='buy'){if($('feen')){$('feen').textContent=fmt(feeOf());
    const j=s.kind==='jewel',mine=j?num(s.feej):s.fee!=='84';
-   $('feew').textContent=mine?'ده الرقم اللي إنت كتبته.':j?'المصنعية هي أجرة تصنيع القطعة. الرقم ده تقدير من موقع «عيار» مش من محل: 5.5% من سعر الجرام، لأن المشغولات العادية مصنعيتها غالبًا بين 3% و8%. الشغل اليدوي أغلى، والمحل هو اللي بيحدد الرقم النهائي.':'المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة 10 جرام بـ 65,090 جنيه، منهم 64,250 تمن الدهب، فالباقي 840 جنيه على 10 جرام.'+(s.kind==='coin'?' مصنعية الجنيهات ممكن تختلف.':'')+' المحل هو اللي بيحدد الرقم النهائي.'}
+   $('feew').textContent=mine?'ده الرقم اللي إنت كتبته.':j?'المصنعية هي أجرة تصنيع القطعة. الرقم ده تقدير من موقع «عيار» مش من محل: 5.5% من سعر الجرام، لأن المشغولات العادية مصنعيتها غالبًا بين 3% و8%. الشغل اليدوي أغلى، والمحل هو اللي بيحدد الرقم النهائي.':'المصنعية هي أجرة تصنيع القطعة ودمغتها. الرقم ده تقدير من موقع «عيار» مش من محل: سبيكة 10 جرام بـ '+f0(10*(num(REF.ps)+84))+' جنيه، منهم '+f0(10*num(REF.ps))+' تمن الدهب، فالباقي 840 جنيه على 10 جرام.'+(s.kind==='coin'?' مصنعية الجنيهات ممكن تختلف.':'')+' المحل هو اللي بيحدد الرقم النهائي.'}
   app.querySelectorAll('[data-set=budget]').forEach(e=>e.setAttribute('aria-pressed',num(e.dataset.v)===num(s.budget)))}
  if(view==='estimate'&&s.op==='sell'){const r=sell(),m=Math.max(r.total,r.paid),pc=r.paid?Math.abs(r.diff)/r.paid*100:0;
   $('res').innerHTML=`<p class="total">${fmt(r.total)} <small>جنيه</small></p>`+(r.paid?`<div class="cmp"><section><div><span>اشتريت بـ</span><span>${fmt(r.paid)}</span></div><b style="width:${r.paid/m*100}%"></b></section><section class="now"><div><span>هتبيع بـ</span><span>${fmt(r.total)}</span></div><b style="width:${r.total/m*100}%"></b></section></div><p class="res ${r.diff<0?'bad':'good'}"><strong>${Math.round(r.diff)===0?'لا كسبت ولا خسرت':(r.diff<0?'خسارة ':'مكسب ')+fmt(Math.abs(r.diff))+' جنيه ('+fmt(pc,1)+'%)'}</strong>${r.diff<0?`<br>عشان ترجع فلوسك، سعر بيع الجرام محتاج يوصل ${fmt(Math.ceil(r.even))} جنيه.`:''}</p>`:'<p class="res">عايز تعرف كسبت ولا خسرت؟ <button class="link" data-go="details" style="text-decoration:underline">اكتب كنت دفعت كام</button></p>');
@@ -966,15 +972,15 @@ function info(){
  const gold=(num(s.z24)+num(s.z21)*21/24+num(s.z18)*18/24)*pb,net=gold+num(s.zcash)+num(s.ztrade)+num(s.zowed)-num(s.zdebt),nis=85*pb;
  $('zres').innerHTML=net>=nis?`<strong>زكاتك ${fmt(net*.025)} جنيه</strong><br>على مال صافي ${fmt(net)} جنيه.`:`<strong>${net>0?'مالك أقل من النصاب':'اكتب اللي عندك'}</strong><br>النصاب دلوقتي ${fmt(nis)} جنيه${net>0?'، ومالك الصافي '+fmt(net)+' جنيه':''}.`;
 }
-function disk(){try{localStorage.setItem(KEY,JSON.stringify({bars,ps:num(REF.ps),day:new Date().toDateString()}));return true}catch{return false}}
+function disk(){try{localStorage.setItem(KEY,JSON.stringify({bars,ps:LIVE?num(REF.ps):(SEEN&&SEEN.ps)||0,day:new Date().toDateString()}));return true}catch{return false}}
 function oldBars(){try{if(localStorage.getItem(KEY))return;const L=JSON.parse(localStorage.getItem('gold_last')||'null'),G=JSON.parse(localStorage.getItem('gold_bars')||'[]'),CH=['1','2.5','5','10','20','50'];
  const b=(Array.isArray(G)?G:[]).map(x=>{const B=OLDB[x&&x.b]||OLDB.btc,r=x&&x.w>0?B.bars.find(z=>z[0]===x.w):B.bars[x&&x.i];if(!r||!(x.n>0))return null;const w=String(r[0]),nm=COMP.includes(B.n)?B.n:(B.n==='جولد ايرا'?'جولد إيرا':'شركة تانية');
-  return{comp:nm,w:CH.includes(w)?w:'other',other:CH.includes(w)?'':w,qty:x.n,paid:x.p>0?fmt(x.p):'',seal:'yes',cash:String(r[2])}}).filter(Boolean);
+  return{comp:nm,w:CH.includes(w)?w:'other',other:CH.includes(w)?'':w,qty:x.n,paid:x.p>0?fmt(x.p):'',seal:'',cash:'0'}}).filter(Boolean);
  if(!b.length&&!(L&&L.s>1000))return;
- localStorage.setItem(KEY,JSON.stringify({bars:b,ps:L&&L.s>1000?L.s:num(REF.ps),day:L&&L.day?new Date(L.day).toDateString():''}))}catch{}}
+ localStorage.setItem(KEY,JSON.stringify({bars:b,ps:L&&L.s>1000?L.s:0,day:L&&L.day?new Date(L.day).toDateString():''}))}catch{}}
 function visit(){oldBars();try{const o=JSON.parse(localStorage.getItem(KEY));if(o){const d=num(REF.ps)-o.ps;
   if(d)hello=`أهلًا بيك تاني. من آخر زيارة جرام 24 ${d<0?'نزل':'زاد'} ${fmt(Math.abs(d))} جنيه.`;else if(o.day!==new Date().toDateString())hello='أهلًا بيك تاني. سعر الجرام زي ما هو من آخر زيارة.';
-  if(Array.isArray(o.bars))bars=o.bars.filter(b=>b&&b.comp&&weight(b)>0)}}catch{}disk()}
+  SEEN=o;hi();if(Array.isArray(o.bars))bars=o.bars.filter(b=>b&&b.comp&&weight(b)>0)}}catch{}disk()}
 function fill(){document.querySelectorAll('[data-n]').forEach(e=>{if(e!==document.activeElement&&e.id!=='msg')e.value=s[e.dataset.n]})}
 function render(){const h=view==='type';$('hv').hidden=!h;$('hd').hidden=app.hidden=h;document.body.classList.toggle('at-land',h);app.innerHTML=V[view]();
  fill();info();live();translate()}
@@ -1025,7 +1031,7 @@ let started=false;
 window.__ayarNear=()=>{if(started)render()};
 (function(){if(!window.fetch)return;fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};
  const mine=started&&own();if(!seed(L))return;try{localStorage.setItem('gold_price',JSON.stringify(L))}catch{}
- if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();if(started){const y=scrollY;if(view!=='type'||!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live()}scrollTo(0,y)}}).catch(()=>{})})();
+ if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();hi();if(started){disk();faq();const y=scrollY;if(view!=='type'||!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live();translate()}scrollTo(0,y)}}).catch(()=>{})})();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({...s,name:'',uphone:'',msg:null,v:4}));
 hot?.ready?hot.ready(start):start(hot?.data);
