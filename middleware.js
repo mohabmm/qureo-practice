@@ -1,13 +1,28 @@
 // بوابة ألعاب المناهج على Vercel: من غير كود شغال على الجهاز ده، اللعبة بتحوّل لصفحة الكود
-export const config = { matcher: ["/", "/game", "/game/", "/game/index.html", "/statics", "/statics/", "/statics/index.html"] };
+// المفتاح: النسخة اللي بتظهر للناس على eldahab.org. السطرين دول بس هم اللي بيتغيروا.
+const GOLD_HOME = "/gold/index.html"; // الموبايل. V1. For V2: "/gold/v2.html"
+const GOLD_DESKTOP = "/gold/index.html"; // الكمبيوتر والتابلت. V1 لحد ما شكل الكمبيوتر الجديد يجهز
+const GOLD_V1 = "/gold/index.html";
 
-// eldahab.org: الصفحة الرئيسية للدومين هي حاسبة الدهب، وباقي العناوين زي ما هي
+export const config = { matcher: ["/", "/gold", "/gold/", "/gold/index.html", "/game", "/game/", "/game/index.html", "/statics", "/statics/", "/statics/index.html"] };
+
+function isPhone(request) {
+  const ua = request.headers.get("user-agent") || "";
+  return request.headers.get("sec-ch-ua-mobile") === "?1" || /Mobi|iPhone|iPod|IEMobile|Opera Mini/i.test(ua);
+}
+
+// eldahab.org: الصفحة الرئيسية للدومين هي حاسبة الدهب، وباقي العناوين زي ما هي.
+// العناوين القديمة (/gold/ و /gold/index.html، ومنها اللي نزّل الحاسبة على موبايله زمان) ماشية مع المفتاح برضه.
+// ?v1 في آخر العنوان بيفتح النسخة الأولى دايمًا، للمقارنة.
 function goldHome(request) {
   const u = new URL(request.url);
-  if (u.pathname !== "/") return null;
+  const p = u.pathname, old = p === "/gold" || p === "/gold/" || p === GOLD_V1;
+  if (p !== "/" && !old) return null;
   const h = u.hostname.toLowerCase();
   if (h !== "eldahab.org" && h !== "www.eldahab.org") return undefined;
-  u.pathname = "/gold/index.html";
+  const to = u.searchParams.has("v1") ? GOLD_V1 : (GOLD_HOME === GOLD_DESKTOP || isPhone(request) ? GOLD_HOME : GOLD_DESKTOP);
+  if (old && to === GOLD_V1) return undefined; // العنوان القديم والمطلوب النسخة الأولى: الملف نفسه زي ما هو
+  u.pathname = to;
   return new Response(null, { headers: { "x-middleware-rewrite": u.toString() } });
 }
 
