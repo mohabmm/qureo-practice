@@ -769,10 +769,10 @@ const CAIRO=d=>{try{return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'
 const DAYTXT=()=>{const m=LIVE&&LIVE.srcTime&&LIVE.srcTime.match(/(\d{1,2}) ([^\s،]+)،/);return m?m[1]+' '+m[2]:LIVE&&LIVE.at?CAIRO(new Date(LIVE.at)):CAIRO(new Date())};
 const ENW={'السبت':'Saturday','الأحد':'Sunday','الاثنين':'Monday','الإثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','يناير':'January','فبراير':'February','مارس':'March','أبريل':'April','مايو':'May','يونيو':'June','يوليو':'July','أغسطس':'August','سبتمبر':'September','أكتوبر':'October','نوفمبر':'November','ديسمبر':'December','مساءً':'PM','مساء':'PM','صباحًا':'AM','صباحا':'AM'};
 const ent=t=>t.replace(/،/g,',').replace(/[؀-ۿ]+/g,w=>ENW[w]??w);
-const reg=(a,e)=>{const k=a.replace(NUM,'#');if(EN[k]===undefined&&!AR.test(e))EN[k]=e;return a};
+const reg=(a,e)=>{const k=a.replace(NUM,'#');if(!AR.test(e))EN[k]=e;return a};
 const WHEN=()=>{const t=LIVE&&LIVE.srcTime?LIVE.srcTime:DAYTXT();return reg('سعر الشراء والبيع والدولار آخر تحديث '+t+'. الأسعار مش بتتحدث تلقائيًا، فلو معاك سعر أحدث اكتبه.','Buying, selling and dollar prices last updated '+ent(t)+'. Prices do not update by themselves, so enter a newer one if you have it.')};
 const HINT=()=>reg('سبايك عيار 24 بالمصنعية، بسعر '+DAYTXT()+'.','24K bars, making charge included, at the '+ent(DAYTXT())+' price.');
-let NEAR=true;
+let NEAR=false;
 (function(){try{const q=new URLSearchParams(location.search),g=q.get('geo');if(q.get('shop')==='1')sessionStorage.setItem('gold_shop','1');
  const ad=sessionStorage.getItem('gold_shop')==='1'||localStorage.getItem('gold_src1')==='gads';
  const set=x=>{NEAR=ad||x!=='far';try{if(window.__ayarNear)window.__ayarNear()}catch{}};
@@ -823,11 +823,11 @@ const kept=()=>{const j=JSON.stringify(pick());return bars.findIndex(b=>JSON.str
 const weight=(x=s)=>x.w==='other'?num(x.other):num(x.w);
 
 function sell(x=s){const w=weight(x)*x.qty,gold=w*num(s.pb),cash=x.seal==='yes'?w*num(x.cash):0,total=gold+cash,paid=num(x.paid);return{w,gold,cash,total,paid,diff:total-paid,even:w?(paid-cash)/w:0}}
-const unit=()=>s.kind==='coin'?p21():s.kind==='jewel'?(s.kar==='21'?p21():s.kar==='18'?Math.floor(num(s.ps)*18/24):0):num(s.ps);
+const unit=()=>s.kind==='coin'?p21():s.kind==='jewel'?(s.kar==='21'?p21():s.kar==='18'?(!own()&&LIVE&&LIVE.k18&&LIVE.k18.sell>1000?LIVE.k18.sell:Math.floor(num(s.ps)*18/24)):0):num(s.ps);
 const feeOf=()=>s.kind==='jewel'?num(s.feej)||Math.round(unit()*.055):num(s.fee);
 function buy(){
  if(s.kind==='jewel'){const p=unit(),f=feeOf(),per=p+f,B=num(s.budget);let g=p?Math.floor(B/per*10+1e-9)/10:0;if(g<1)g=0;
-  return{g,it:[],jewel:true,kar:s.kar,cost:g*per,fee:g*f,left:B-g*per,back:g*Math.floor(num(s.pb)*s.kar/24),min:Math.ceil(per)}}
+  return{g,it:[],jewel:true,kar:s.kar,cost:g*per,fee:g*f,left:B-g*per,back:g*(s.kar==='21'?b21():(!own()&&LIVE&&LIVE.k18&&LIVE.k18.buy>1000?LIVE.k18.buy:Math.floor(num(s.pb)*s.kar/24))),min:Math.ceil(per)}}
  const coin=s.kind==='coin',base=coin?p21():num(s.ps),back=coin?b21():num(s.pb),fee=num(s.fee),per=base+fee,B=num(s.budget),raw=base&&s.kind?B/per:0,it=[];
  const take=(l,z)=>{for(const x of z){const n=Math.floor(l/x+1e-9);if(n){it.push([x,n]);l-=n*x}}};
  let g;
@@ -1028,10 +1028,10 @@ function start(d){
  route(true);started=true;
 }
 let started=false;
-window.__ayarNear=()=>{if(started)render()};
+window.__ayarNear=()=>{if(!started)return;if(document.activeElement&&document.activeElement.matches('input,textarea,select')){live();translate()}else render()};
 (function(){if(!window.fetch)return;fetch('/api/gold',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!j||!j.ok)return;const L={k24:j.k24,k21:j.k21,k18:j.k18,usd:j.usd||null,oz:j.oz||null,srcTime:j.srcTime,at:j.at,hist:j.hist};
  const mine=started&&own();if(!seed(L))return;try{localStorage.setItem('gold_price',JSON.stringify(L))}catch{}
- if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();hi();if(started){disk();faq();const y=scrollY;if(view!=='type'||!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live();translate()}scrollTo(0,y)}}).catch(()=>{})})();
+ if(!mine){s.ps=REF.ps;s.pb=REF.pb}QA[0][1]=qa0();hi();if(started){disk();faq();const y=scrollY;if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))render();else{info();live();translate()}scrollTo(0,y)}}).catch(()=>{})})();
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({...s,name:'',uphone:'',msg:null,v:4}));
 hot?.ready?hot.ready(start):start(hot?.data);
