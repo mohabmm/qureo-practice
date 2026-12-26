@@ -780,7 +780,7 @@ let NEAR=false;
  const c=sessionStorage.getItem('gold_geo');if(c){set(c);return}
  if(!window.fetch){set('unk');return}
  fetch('/api/m?a=geo',{cache:'no-store'}).then(r=>r.json()).then(j=>{const x=!j||!j.c?'unk':(j.c!=='EG'?'far':(j.r==='C'||j.r==='GZ'?'cai':(j.r?'far':'unk')));try{sessionStorage.setItem('gold_geo',x)}catch{}set(x)}).catch(()=>set('unk'))}catch{}})();
-const OWNER='';
+const OWNER='01156039209';
 const SHOPS=(()=>{const A={ghorab:['غراب جولري','جيتواي مول، مبنى B، الدور الأول','01002424992'],jodie:['جودي جولري','ذا يارد مول، بوابة 6 الرحاب','01050859552'],rehan:['مجوهرات ريحان','أفينيو مول، الدور التاني','01559277019']};
  let o=[];try{o=(sessionStorage.getItem('gold_shop_order')||'').split(',')}catch{}
  if(o.length!==3||o[0]!=='ghorab'||!o.every(k=>A[k])){const r=['jodie','rehan'];if(Math.random()<.5)r.reverse();o=['ghorab',...r];try{sessionStorage.setItem('gold_shop_order',o.join(','))}catch{}}
