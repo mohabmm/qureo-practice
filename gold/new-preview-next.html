@@ -3602,7 +3602,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     if(!s.city) return miss("#city",L("اختار المحافظة.","Choose the governorate."));
     if(area.length<2) return miss("#area",L("اكتب منطقتك.","Enter your area."));
     if(raw && E.phoneOk && !E.phoneOk(E.cleanPhone(raw))) return miss("#uphone",L("الرقم 11 رقم ويبدأ بـ 01، أو سيبه فاضي.","11 digits starting with 01, or leave it empty."));
-    if(!raw && !askNudged){ askNudged=true; if(bt){ bt.textContent=L("ابعت من غير رقم","Send without a number"); bt.classList.add("o"); } miss("#uphone",L("رقمك هو اللي هنرد عليك عليه باسم محل قريب منك. اكتبه، أو دوس «ابعت من غير رقم».","Your number is how we reply with a shop near you. Type it, or press «Send without a number».")); var er=$("err"); if(er) er.className="hint"; return; }
+    if(!raw && !askNudged){ askNudged=true; if(bt){ bt.textContent=L("ابعت من غير رقم","Send without a number"); bt.classList.add("o"); } miss("#uphone",L("رقمك هو اللي هنرد عليك عليه باسم محل قريب منك. اكتبه، أو دوس «ابعت من غير رقم».","Your number is how we reply with a shop near you. Type it, or press «Send without a number».")); var er=$("err"); if(er) er.className="hint"; Array.prototype.forEach.call(app.querySelectorAll(".miss"),function(x){ x.classList.remove("miss"); }); return; }
     var ba=$("bArea"), bp=$("bPhone"), bf=$("buyForm"); if(!ba||!bp||!bf) return;
     var op=view==="ask"?s.aop:s.op;
     G.gLeadX=[nm?"الاسم: "+nm:"", op==="sell"?"عايز يبيع":"عايز يشتري", "من صفحة اطلب أقرب محل"].filter(Boolean).join(" · ");
