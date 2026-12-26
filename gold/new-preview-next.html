@@ -1232,6 +1232,14 @@ body.d3 #d2mine,body.d3 #back,body.d3 #d2ownx,body.d3 #d2steps{display:none!impo
 #d3app .card+.acts{margin-top:0!important}
 #d3app [hidden],#d3box [hidden],#d3box[hidden],#d3mine[hidden]{display:none!important}
 #d3box .d3in{color:var(--main)!important;font-weight:700!important;text-decoration:underline!important;text-underline-offset:4px!important;padding:4px 0!important}
+#d3app .tools{margin:0!important}
+#d3app footer{text-align:start!important}
+#d3app .d3nav{display:flex!important;flex-wrap:wrap!important;gap:4px 18px!important;margin-top:10px!important}
+#d3app .d3nav a,#d3app .d3nav button{color:var(--main)!important;font:600 15px/1.6 var(--font)!important;min-height:44px!important;display:inline-flex!important;align-items:center!important;background:none!important;border:0!important;padding:0!important;text-decoration:underline!important;text-underline-offset:5px!important;cursor:pointer!important}
+body.d3 .d2logo{font-size:29px!important;gap:8px!important;min-height:44px!important}
+body.d3 .d2logo svg{width:38px!important;height:27px!important}
+body.d3 .d2tools button{min-width:44px!important;height:44px!important;border-radius:22px!important;padding:0 10px!important;font-size:15px!important}
+#d3app [hidden],#d3box [hidden],#d3box[hidden],#d3mine[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1640,7 +1648,7 @@ function syncTop(){
   var h = shopInner("top"); if (!h) { t.classList.add("hide"); return; }
   t.innerHTML = h; t.classList.remove("hide"); shopSeen("top"); shopFirst();
 }
-window.gE = {best:function(b){ return best(b); }, BARS:function(){ return BARS; }, shop:function(){ return SHOP; }, bName:function(){ return bName(); }, toNum:function(v){ return toNum(v); }, go:function(){ go(); }, bars:function(){ return bars(); }, bBars:function(x){ return bBars(x); }, brand:function(k){ return BRANDS[k] || BRANDS.btc; }, totals:function(){ return ownTotals(); }, setBars:function(b){ setJ("gold_bars", b); renderOwn(); try{ renderBack(); }catch(e){} }, phoneOk:function(p){ return phoneOk(p); }, cleanPhone:function(v){ return cleanPhone(v); }, nudged:function(){ bNudged = true; }, brandKeys:function(){ return Object.keys(BRANDS); }, cur:function(){ return BRAND; }, setBrand:function(k){ setBrand(k); }, back:function(){ return BACK; }, shops:function(){ return shopList().map(function(x){ return {id:x.id, n:x.n, a:x.a, wa:x.wa, map:shopMap(x)}; }); }, waText:function(w){ return shopWaText(w); }, ev:function(n,a,b){ try{ if(n==="calc"){ if(a!==lastCounted){ lastCounted=a; bump("calc"); once("calc_dev", LS); use("money"); } once("cta2_seen_v" + CTAV, LS); setJ("gold_calc", {amount:a, g:b, day:TODAY}); } else if(n==="pick") bump(a==="sell" ? "pick_sell" : "pick_buy"); else if(n==="own"){ bump("own_save"); once("own_dev", LS); use("own"); if(b) once("own_paid_dev", LS); } else if(n==="ownview") use("own"); else if(n==="shop"){ shopSeen(a); shopFirst(); } else if(n==="call"){ bump("shop_call"); bump("shop_call_" + a); } }catch(e){} }};
+window.gE = {best:function(b){ return best(b); }, BARS:function(){ return BARS; }, shop:function(){ return SHOP; }, bName:function(){ return bName(); }, toNum:function(v){ return toNum(v); }, go:function(){ go(); }, bars:function(){ return bars(); }, bBars:function(x){ return bBars(x); }, brand:function(k){ return BRANDS[k] || BRANDS.btc; }, totals:function(){ return ownTotals(); }, setBars:function(b){ setJ("gold_bars", b); renderOwn(); try{ renderBack(); }catch(e){} }, phoneOk:function(p){ return phoneOk(p); }, cleanPhone:function(v){ return cleanPhone(v); }, nudged:function(){ bNudged = true; }, brandKeys:function(){ return Object.keys(BRANDS); }, cur:function(){ return BRAND; }, setBrand:function(k){ setBrand(k); }, back:function(){ return BACK; }, shops:function(){ return shopList().map(function(x){ return {id:x.id, n:T(x.n), a:T(x.a), wa:x.wa, map:shopMap(x)}; }); }, waText:function(w){ return shopWaText(w); }, ev:function(n,a,b){ try{ if(n==="calc"){ if(a!==lastCounted){ lastCounted=a; bump("calc"); once("calc_dev", LS); use("money"); } once("cta2_seen_v" + CTAV, LS); setJ("gold_calc", {amount:a, g:b, day:TODAY}); } else if(n==="pick") bump(a==="sell" ? "pick_sell" : "pick_buy"); else if(n==="own"){ bump("own_save"); once("own_dev", LS); use("own"); if(b) once("own_paid_dev", LS); } else if(n==="ownview") use("own"); else if(n==="shop"){ shopSeen(a); shopFirst(); } else if(n==="call"){ bump("shop_call"); bump("shop_call_" + a); } }catch(e){} }};
 window.gUse = function(k){ use(k); };
 window.gBump = function(k){ if (/^(calc_q|ask_|q1_)/.test(k)) bump(k); };
 window.gBuyTap = function(){ bump("buy_tap"); once("buy_tap_dev", LS); };
@@ -2124,11 +2132,11 @@ $("buyForm").addEventListener("submit", function(e){
   if (SHEET && window.fetch && (!ME || PROBE)) {
     fetch(SHEET, {method:"POST", mode:"no-cors", keepalive:true, headers:{"Content-Type":"text/plain;charset=utf-8"},
       body: JSON.stringify({kind:"lead", stage:T("حاسبة الدهب - عايز يشتري"), name: tag + (/عايز يبيع/.test(window.gLeadX||"") ? T("عايز يبيع: ") : T("عايز يشتري: ")) + area, role:T("طالب"), phone:p, parent:"", gov:"", email:"", score:null, src:T("حاسبة الدهب"), vid:"goldbuyintent", consent:true,
-        flag: tag + (window.gLeadX ? window.gLeadX + " · " : "") + T("المنطقة: ") + area + " · " + what + T(" · جاي من: ") + bSrc + (p ? "" : T(" · من غير رقم"))})}).catch(function(){});
+        flag: tag + (window.gLeadX ? window.gLeadX + " · " : "") + T("المنطقة: ") + area + " · " + (window.gLeadCalc||what) + T(" · جاي من: ") + bSrc + (p ? "" : T(" · من غير رقم"))})}).catch(function(){});
   }
   if (MAIL && window.fetch && (!ME || PROBE)) {
     fetch("https://formsubmit.co/ajax/" + MAIL, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
-      body: JSON.stringify({_subject: tag + "حاسبة الدهب - " + (/عايز يبيع/.test(window.gLeadX||"") ? "عايز يبيع: " : "عايز يشتري: ") + area, "الطلب":(window.gLeadX||"-"),"المنطقة":area, "الموبايل":p || "ما سابش رقم", "الحساب":what, "جاي منين":bSrc, _template:"table", _captcha:"false"})})
+      body: JSON.stringify({_subject: tag + "حاسبة الدهب - " + (/عايز يبيع/.test(window.gLeadX||"") ? "عايز يبيع: " : "عايز يشتري: ") + area, "الطلب":(window.gLeadX||"-"),"المنطقة":area, "الموبايل":p || "ما سابش رقم", "الحساب":(window.gLeadCalc||what), "جاي منين":bSrc, _template:"table", _captcha:"false"})})
       .then(function(r){ return r.json().then(function(j){ bump(r.ok && String(j.success)==="true" ? "buy_mail_ok" : "buy_mail_fail"); }); }, function(){ bump("buy_mail_fail"); });
   }
   $("buyForm").classList.add("hide");
@@ -2139,7 +2147,7 @@ $("buyForm").addEventListener("submit", function(e){
   d.innerHTML = T("<b>ده لينك تجربة، فطلبك ما اتبعتش لحد.</b><br>لو عايز محل قريب منك، قول للي بعتلك اللينك.");
   if (!p) { $("buyGo").textContent = T("سيب رقمك ونرد عليك"); $("buyGo").classList.remove("hide"); }
   // محلات الرحاب بتظهر بس للي كتب إن منطقته الرحاب (اللي برا الرحاب ما يشوفش أي حاجة عنها)
-  if (!SHOP && /رحاب|تجمع|مدينتي|قاهره الجديده|rehab|rihab|tagam|madinaty|new ?cairo|settlement/i.test(area.replace(/ى/g,"ي").replace(/ة/g,"ه")) && $("bShops").classList.contains("hide")) { if (showNear("area")) { nearDone = true; nearLabel(); } }
+  if (!window.gNoNear && !SHOP && /رحاب|تجمع|مدينتي|قاهره الجديده|rehab|rihab|tagam|madinaty|new ?cairo|settlement/i.test(area.replace(/ى/g,"ي").replace(/ة/g,"ه")) && $("bShops").classList.contains("hide")) { if (showNear("area")) { nearDone = true; nearLabel(); } }
   LS.setItem("gold_buy","1");
 });
 
@@ -3399,17 +3407,18 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   var COIN={8:L("جنيه دهب","Gold pound"),4:L("نص جنيه","Half pound"),2:L("ربع جنيه","Quarter pound")};
   var CHIP=["1","2.5","5","10","20","50"];
   var BLANK={op:"",comp:"",w:"",other:"",qty:1,paid:"",seal:"yes",cash:"",budget:"",edit:false,kind:"",kar:"",fee:"",shop:"0",msg:null,done:false,quick:false};
-  var s=Object.assign({},BLANK,{city:"",area:"",name:"",uphone:"",aop:"buy"}), view="type", gone=null, askFrom="", askSent=false, askNudged=false;
+  var s=Object.assign({},BLANK,{city:"",area:"",name:"",uphone:"",aop:"buy"}), view="type", came="", gone=null, askFrom="", askSent=false, askNudged=false;
   function grm(w){ return nf(w,2)+L(" جرام"," g"); }
   function bname(w,c){ return c?COIN[w]:L("سبيكة ","")+grm(w)+(EN?" bar":""); }
 
   /* ===== الحسبة: الأرقام كلها من حسبة الموقع وجداول الشركات ===== */
   function brands(){ try{ return E.brandKeys(); }catch(e){ return ["btc"]; } }
-  function brandOf(k){ try{ return E.brand(k); }catch(e){ return null; } }
+  var XB={n:L("شركة تانية","Another maker"),bars:[]};
+  function brandOf(k){ if(k==="x") return XB; try{ return E.brand(k); }catch(e){ return null; } }
   function wNow(x){ x=x||s; return x.w==="other"?num(x.other):num(x.w); }
-  function rowOf(x){ x=x||s; var b=brandOf(x.comp); if(!b||!x.comp) return -1; var w=wNow(x); for(var i=0;i<b.bars.length;i++) if(b.bars[i][0]===w) return i; return -1; }
+  function rowOf(x){ x=x||s; if(x.comp==="x") return wNow(x)>0?0:-1; var b=brandOf(x.comp); if(!b||!x.comp) return -1; var w=wNow(x); for(var i=0;i<b.bars.length;i++) if(b.bars[i][0]===w) return i; return -1; }
   function sellOf(x){ x=x||s; var P=PP(), b=brandOf(x.comp), i=rowOf(x); if(!P||!P.k24||i<0) return null;
-    var R=b.bars[i], g=R[0]*x.qty, gold=g*P.k24.buy, cb=x.seal==="yes"?(x.cash===""?R[2]:num(x.cash)):0, cash=g*cb, total=Math.round(gold+cash), paid=num(x.paid);
+    var R=x.comp==="x"?[wNow(x),0,0]:b.bars[i], g=R[0]*x.qty, gold=g*P.k24.buy, cb=x.seal==="yes"?(x.cash===""?R[2]:num(x.cash)):0, cash=g*cb, total=Math.round(gold+cash), paid=num(x.paid);
     return {w:g,gold:Math.round(gold),cash:Math.round(cash),cb:cb,def:R[2],total:total,paid:paid,diff:total-paid,even:g?(paid-cash)/g:0}; }
   function unit(){ return s.kind==="coin"?kPrice("21","sell"):s.kind==="jewel"?(s.kar?kPrice(s.kar,"sell"):0):kPrice("24","sell"); }
   function ownFee(){ return num(s.fee); }
@@ -3442,7 +3451,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   function quick(){ if(s.op!=="buy"||!num(s.budget)) return null; var k=s.kind, f=s.fee; s.fee=""; var b=buyOf("bar"); s.fee=f; return b; }
   function land(){
     var sale=s.op==="sell", q=sale?null:quick(), yes=!!(q&&q.g>0), r=rehab();
-    $("d3quick").hidden=!q; $("d3lmore").hidden=!yes; $("d3lact").className=yes?"pairs":"";
+    $("d3quick").hidden=!q; $("d3lmore").hidden=!(yes&&r); $("d3lact").className=yes?"pairs":"";
     var la=$("d3lask"); la.className=yes?"btn o":"link"; la.textContent= yes ? (r?L("أنا في منطقة تانية","I'm in another area"):L("شوف الحسبة كاملة","See the full working")) : L("مش من القاهرة؟ اطلب أقرب محل ليك","Not in Cairo? Ask for your nearest shop");
     if(q) $("d3quick").innerHTML= yes ? '<span>'+L("فلوسك تجيب حوالي","Your money buys about")+'</span><strong>'+grm(q.g)+L(" سبايك"," of bars")+'</strong><div>'+q.it.map(function(p){ return '<span>'+bname(p[0])+'</span>'+(p[1]>1?' × '+p[1]:''); }).join(" + ")+'</div><p>'+L("هتدفع ","You pay ")+nf(q.cost)+L("، ويتبقى ",", leaving ")+nf(q.left)+L(" جنيه."," EGP.")+'</p><p class="hint">'+L("سبايك ","")+esc(q.brand)+L(" عيار 24 بالمصنعية، "," 24K bars incl. making, ")+when()+'.</p>'
       : '<p>'+L("المبلغ ده أقل من أصغر سبيكة، وهي حوالي ","That's less than the smallest bar, about ")+nf(q.min)+L(" جنيه."," EGP.")+'</p>';
@@ -3463,7 +3472,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   /* ===== الشاشات ===== */
   var app=d.createElement("div"); app.id="d3app"; app.setAttribute("dir",EN?"ltr":"rtl");
   var LOGO=(d.querySelector(".d2logo svg")||{}).outerHTML||"";
-  app.innerHTML='<div class="wrap3"><header><a class="logo" href="#type" data-go="type">'+LOGO+'<span>'+L("عيار","Ayar")+'</span></a><div class="tools"><button type="button" data-tool="d2lang" lang="'+(EN?"ar":"en")+'">'+(EN?"عربي":"EN")+'</button><button type="button" data-tool="d2theme" id="d3theme"></button><button type="button" data-tool="d2acc" aria-label="'+L("حجم الكلام وسهولة القراية","Text size and reading")+'"><b aria-hidden="true">'+L("أ+","A+")+'</b></button></div></header><main id="d3main"></main><footer>'+L("الأسعار استرشادية، والسعر النهائي بيتحدد في المحل حسب حالة الغلاف والكاش باك.","Prices are a guide. The final price is set in the shop, by the seal and cashback.")+'</footer></div>';
+  app.innerHTML='<div class="wrap3"><header><a class="logo" href="#type" data-go="type">'+LOGO+'<span>'+L("عيار","Ayar")+'</span></a><div class="tools"><button type="button" data-tool="d2lang" lang="'+(EN?"ar":"en")+'">'+(EN?"عربي":"EN")+'</button><button type="button" data-tool="d2theme" id="d3theme"></button><button type="button" data-tool="d2acc" aria-label="'+L("حجم الكلام وسهولة القراية","Text size and reading")+'"><b aria-hidden="true">'+L("أ+","A+")+'</b></button></div></header><main id="d3main"></main><footer><p>'+L("الأسعار استرشادية، والسعر النهائي بيتحدد في المحل حسب حالة الغلاف والكاش باك.","Prices are a guide. The final price is set in the shop, by the seal and cashback.")+'</p><nav class="d3nav" aria-label="'+L("روابط","Links")+'"><a href="#d2price">'+L("تفاصيل السعر","Price details")+'</a><a href="#d2zak">'+L("زكاة مالك","Your zakat")+'</a><a href="#d2faq">'+L("الأسئلة الشائعة","FAQ")+'</a><button type="button" data-tool2="d2priv">'+L("الخصوصية","Privacy")+'</button></nav></footer></div>';
   B.appendChild(app); var main=$("d3main");
   function steps(n){ var Lx=!s.op?[L("نوع العملية","Buy or sell"),L("البيانات","Details"),L("النتيجة","Result")]:s.op==="sell"?[L("نوع العملية","Buy or sell"),L("بيانات السبيكة","Your bar"),L("تقدير البيع","Estimate")]:[L("نوع العملية","Buy or sell"),L("نوع الدهب","Type of gold"),L("هتجيب إيه","What you get")];
     return '<ol class="steps">'+Lx.map(function(t,i){ return '<li class="'+(i<n?"on":"")+'"'+(i===n-1?' aria-current="step"':'')+'><i>'+(i<n-1?OK:i+1)+'</i>'+t+'</li>'; }).join("")+'</ol>'; }
@@ -3473,8 +3482,8 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   function money(id,label,ph){ return '<span class="money"><input id="'+id+'" data-n="'+id+'" inputmode="decimal" autocomplete="off" placeholder="'+(ph||"")+'" aria-label="'+label+'">'+L("جنيه","EGP")+'</span>'; }
   function foot(v,cta,c){ return '<div class="acts '+(c||"")+'"><button type="button" class="btn o" data-go="'+v+'">'+BACKI+L("السابق","Back")+'</button>'+cta+'</div>'; }
   function pieces(b){ return '<div class="pieces">'+b.it.map(function(p){ var z=p[0], n=p[1]; return '<div><div class="'+(b.coin?"coin":"ingot")+'" style="width:'+(b.coin?52+z*5:Math.min(92,46+Math.sqrt(z)*8))+'px!important">'+nf(z,2)+'</div>'+bname(z,b.coin)+(n>1?'<br><b>× '+n+'</b>':'')+'</div>'; }).join("")+'</div>'; }
-  function brandSel(){ return '<select id="comp" data-n="comp"><option value="">'+L("اختار الشركة","Choose the maker")+'</option>'+brands().map(function(k){ return '<option value="'+k+'">'+esc(brandOf(k).n)+'</option>'; }).join("")+'</select>'; }
-  function otherSel(){ var b=brandOf(s.comp), ws=b?b.bars.map(function(r){ return String(r[0]); }).filter(function(w){ return CHIP.indexOf(w)<0; }):[];
+  function brandSel(){ return '<select id="comp" data-n="comp"><option value="">'+L("اختار الشركة","Choose the maker")+'</option>'+brands().map(function(k){ return '<option value="'+k+'">'+esc(brandOf(k).n)+'</option>'; }).join("")+'<option value="x">'+L("شركة تانية / مش عارف","Another maker / not sure")+'</option></select>'; }
+  function otherSel(){ if(s.comp==="x") return '<label class="f">'+L("اكتب الوزن بالجرام","Enter the weight in grams")+'<input id="other" data-n="other" inputmode="decimal" autocomplete="off" placeholder="'+L("مثلًا 31.1","e.g. 31.1")+'"></label>'; var b=brandOf(s.comp), ws=b?b.bars.map(function(r){ return String(r[0]); }).filter(function(w){ return CHIP.indexOf(w)<0; }):[];
     return '<label class="f">'+L("الوزن","Weight")+'<select id="other" data-n="other"><option value="">'+(b?L("اختار الوزن","Choose the weight"):L("اختار الشركة الأول","Choose the maker first"))+'</option>'+ws.map(function(w){ return '<option value="'+w+'">'+(w==="31.1"?L("أونصة (31.1 جرام)","Ounce (31.1 g)"):grm(+w))+'</option>'; }).join("")+'</select></label>'; }
   function askForm(){ return '<div class="two" style="align-items:start!important"><label class="f">'+L("المحافظة","Governorate")+'<select id="city" data-n="city" autocomplete="address-level1"><option value="">'+L("اختار المحافظة","Choose")+'</option>'+CITY.map(function(c){ return '<option value="'+c+'">'+c+'</option>'; }).join("")+'</select></label><label class="f">'+L("المنطقة","Area")+'<input id="area" data-n="area" maxlength="28" autocomplete="address-level2" placeholder="'+L("مثلًا بني مزار","e.g. Bani Mazar")+'"></label></div>'+
     '<label class="f">'+L("اسمك","Your name")+' <span class="hint" style="display:inline!important">'+L("(لو حابب)","(optional)")+'</span><input id="name" data-n="name" maxlength="30" autocomplete="name"></label>'+
@@ -3513,8 +3522,8 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
         return top(L("ده تقدير بيع سبايكك","Here's your sale estimate"),L("محسوب على سعر بيع الجرام النهارده ","Based on today's selling price per gram, ")+nf(P.k24.buy)+L(" جنيه لعيار 24."," EGP for 24K."),3)+'<div class="card split"><div class="main">'+
         '<div class="head"><h2>'+L("هتستلم تقريبًا","You'd get about")+'</h2><span class="tag">'+TAG+L("بيع","Sell")+'</span></div><div id="d3res" aria-live="polite"></div>'+
         '<div class="f" role="group" aria-label="'+L("حالة الغلاف","Seal")+'">'+L("غلاف السبيكة سليم؟","Is the bar still sealed?")+'<span class="hint">'+L("الغلاف السليم بيرجعلك «كاش باك»، يعني جزء من المصنعية اللي دفعتها.","A sealed bar gets «cashback», part of the making charge you paid.")+'</span>'+press("seal",[["yes",L("سليم","Sealed")],["no",L("مفتوح","Opened")]],"pair")+'</div>'+
-        (s.seal==="yes"?'<div class="line"><label for="cash">'+L("الكاش باك لكل جرام","Cashback per gram")+'<span class="hint">'+L("ده المعروف لسبايك ","The usual for ")+esc(b.n)+L(" بالوزن ده. اتأكد منه في المحل."," at this weight. Check it at the shop.")+'</span></label>'+money("cash",L("الكاش باك لكل جرام بالجنيه","Cashback per gram, EGP"))+'</div>':'<p class="hint" style="margin-top:14px!important">'+L("حسبناها من غير كاش باك. اسأل المحل لو الغلاف المفتوح عليه خصم.","Worked out without cashback. Ask the shop if an opened seal costs extra.")+'</p>')+'</div>'+
-        '<div class="side">'+IMG+'<h2>'+(s.qty>1?s.qty+' × ':'')+bname(wNow())+'</h2><p>'+esc(b.n)+L(" • عيار 24"," • 24K")+'</p><div id="facts" style="width:100%!important"></div><button type="button" class="link" data-a="save">'+(kept?L("امسح السبيكة المحفوظة","Remove the saved bar"):L("احفظها على جهازي","Save it on my phone"))+'</button>'+(nb?'<button type="button" class="link" data-go="mine">'+L("شوف كل سبايكك","See all your bars")+'</button>':'')+'</div></div>'+foot("details",go2); }
+        (s.seal==="yes"?'<div class="line"><label for="cash">'+L("الكاش باك لكل جرام","Cashback per gram")+'<span class="hint">'+(s.comp==="x"?L("سيبه صفر لحد ما المحل يأكده.","Leave it at zero until the shop confirms it."):L("ده المعروف لسبايك ","The usual for ")+esc(b.n)+L(" بالوزن ده. اتأكد منه في المحل."," at this weight. Check it at the shop."))+'</span></label>'+money("cash",L("الكاش باك لكل جرام بالجنيه","Cashback per gram, EGP"))+'</div>':'<p class="hint" style="margin-top:14px!important">'+L("حسبناها من غير كاش باك. اسأل المحل لو الغلاف المفتوح عليه خصم.","Worked out without cashback. Ask the shop if an opened seal costs extra.")+'</p>')+'</div>'+
+        '<div class="side">'+IMG+'<h2>'+(s.qty>1?s.qty+' × ':'')+bname(wNow())+'</h2><p>'+esc(b.n)+L(" • عيار 24"," • 24K")+'</p><div id="facts" style="width:100%!important"></div><button type="button" class="link" data-a="save"'+(s.comp==="x"?" hidden":"")+'>'+(kept?L("امسح السبيكة المحفوظة","Remove the saved bar"):L("احفظها على جهازي","Save it on my phone"))+'</button>'+(nb?'<button type="button" class="link" data-go="mine">'+L("شوف كل سبايكك","See all your bars")+'</button>':'')+'</div></div>'+foot("details",go2); }
       var bb=buyOf(); if(!bb) return "";
       var dd=bb.back-bb.cost;
       return top(L("فلوسك تجيب ","Your money buys ")+(bb.jewel?L("حوالي ","about "):"")+grm(bb.g),L("محسوبة بالمصنعية، وسعر الجرام ","Making included, at a gram price of ")+nf(unit())+L(" جنيه (عيار "," EGP (")+bb.kar+L(")، ","K), ")+when()+".",3)+'<div class="card split"><div class="main">'+
@@ -3525,7 +3534,7 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
       return '<h1 tabindex="-1">'+L("شوف محل قريب منك","See a shop near you")+'</h1><p class="sub" style="margin-bottom:34px!important">'+L("رسالتك جاهزة بحساباتك. اختار المحل وإنت اللي بتبعتها.","Your message is ready with your numbers. Pick the shop; you send it yourself.")+'</p><div class="card" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important;gap:20px 54px!important">'+
       '<div><h2>'+L("اختار المحل","Pick the shop")+'</h2><p class="hint">'+L("محلات في الرحاب","Shops in Al Rehab")+'</p><div class="opts list">'+L3.map(function(y,k){ return '<button type="button" data-set="shop" data-v="'+k+'" aria-pressed="'+(s.shop===String(k))+'">'+esc(y.n)+'<span class="hint">'+esc(y.a)+'</span></button>'; }).join("")+'<button type="button" data-set="shop" data-v="x" aria-pressed="'+(s.shop==="x")+'">'+L("محل في منطقة تانية","A shop in another area")+'</button></div>'+
       (x?'<a class="btn g s shgo" id="map" data-s="'+x.id+'" data-w="'+w+'" href="'+esc(x.map)+'" target="_blank" rel="noopener" style="width:100%!important;margin-top:18px!important">'+L("افتح المحل على الخريطة","Open the shop on the map")+'</a>'+(x.wa?'<div class="f">'+L("رقم المحل","Shop number")+'<a class="call" data-call="'+x.id+'" href="tel:+'+x.wa+'" aria-label="'+L("اتصل بـ ","Call ")+esc(x.n)+'"><bdi dir="ltr">'+("0"+x.wa.slice(2)).replace(/(\d{4})(\d{3})/,"$1 $2 ")+'</bdi><i>'+PHONE+'</i></a></div>':''):'<p class="hint" style="margin-top:18px!important">'+L("سيبلنا بياناتك ونرشحلك محل قريب منك.","Leave your details and we'll suggest a shop near you.")+'</p>'+(askSent?askDone():askForm()))+'</div>'+
-      (x?'<div><h2>'+L("رسالتك","Your message")+'</h2><label class="f" style="margin-top:0!important"><span class="hint">'+L("تقدر تعدّلها","You can edit it")+'</span><textarea id="msg" data-n="msg" rows="8"></textarea></label>'+(x.wa?'<a class="btn shwa" id="wa" data-s="'+x.id+'" data-w="'+w+'" target="_blank" rel="noopener" style="width:100%!important;margin-top:14px!important">'+L("إرسال على واتساب","Send on WhatsApp")+'</a><p class="hint" style="margin-top:10px!important;text-align:center!important">'+L("الرسالة هتتفتح مع رقم المحل، وإنت تدوس إرسال.","It opens with the shop's number; you press send.")+'</p>':'')+'</div>':(askSent?'':askSide()))+'</div>'+
+      (x?'<div><h2>'+L("رسالتك","Your message")+'</h2>'+(PREV?'<p class="note" style="margin:0 0 12px!important">'+L("ده لينك تجربة، بس المحلات حقيقية. لو بعت الرسالة أو اتصلت هتوصل للمحل فعلًا.","This is a test link, but the shops are real. A message or call will really reach the shop.")+'</p>':'')+<label class="f" style="margin-top:0!important"><span class="hint">'+L("تقدر تعدّلها","You can edit it")+'</span><textarea id="msg" data-n="msg" rows="8"></textarea></label>'+(x.wa?'<a class="btn shwa" id="wa" data-s="'+x.id+'" data-w="'+w+'" target="_blank" rel="noopener" style="width:100%!important;margin-top:14px!important">'+L("إرسال على واتساب","Send on WhatsApp")+'</a><p class="hint" style="margin-top:10px!important;text-align:center!important">'+L("الرسالة هتتفتح مع رقم المحل، وإنت تدوس إرسال.","It opens with the shop's number; you press send.")+'</p>':'')+'</div>':(askSent?'':askSide()))+'</div>'+
       foot(s.quick?"type":"estimate",'<button type="button" class="btn o" data-a="again">'+L("احسب عملية جديدة","Start a new calculation")+'</button>',"still"); },
     ask:function(){ return '<h1 tabindex="-1">'+L("اطلب أقرب محل ليك","Ask for your nearest shop")+'</h1><p class="sub" style="margin-bottom:28px!important">'+L("سيبلنا مكانك ورقمك، ونرشحلك محل دهب قريب منك.","Leave your area and number, and we'll suggest a gold shop near you.")+'</p><div class="card" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important;gap:20px 54px!important">'+
       '<div><h2>'+L("بياناتك","Your details")+'</h2>'+(askSent?askDone():'<div class="f" role="group" aria-label="'+L("عايز تعمل إيه؟","What do you want to do?")+'">'+L("عايز تعمل إيه؟","What do you want to do?")+press("aop",[["buy",L("عايز أشتري","I want to buy")],["sell",L("عايز أبيع","I want to sell")]],"pair")+'</div>'+askForm())+'</div>'+(askSent?'':askSide())+'</div>'+
@@ -3540,16 +3549,15 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   };
   function keptIdx(){ var bs=[]; try{ bs=E.bars(); }catch(e){} var i=rowOf(), p=Math.round(num(s.paid));
     for(var k=0;k<bs.length;k++){ var x=bs[k]; if((x.b||"btc")===s.comp && x.i===i && x.n===s.qty && Math.round(x.p||0)===p) return k; } return -1; }
-  function waMsg(){ var x=null, w=s.op==="sell"?"sell":"buy"; var first=L("السلام عليكم، أنا جاي من موقع الدهب eldahab.org، الموقع هو اللي دلني عليكم.","السلام عليكم، أنا جاي من موقع الدهب eldahab.org، الموقع هو اللي دلني عليكم.");
-    try{ first=E.waText(w).split("\n")[0]; }catch(e){}
-    if(s.op==="sell"){ var v=sellOf(), b=brandOf(s.comp); if(!v) return first;
+  function waMsg(){ var x=null, w=s.op==="sell"?"sell":"buy"; var first="السلام عليكم، أنا جاي من موقع الدهب eldahab.org، الموقع هو اللي دلني عليكم.";
+        if(s.op==="sell"){ var v=sellOf(), b=brandOf(s.comp); if(!v) return first;
       return first+"\nعايز أبيع "+(s.qty>1?s.qty+" سبايك، الواحدة":"سبيكة")+" "+nf(wNow(),2)+" جرام عيار 24.\nالشركة: "+b.n+".\nالغلاف "+(s.seal==="yes"?"سليم":"مفتوح")+".\nممكن أعرف بتشتروا الجرام بكام النهارده، والكاش باك كام؟"; }
     var bb=buyOf(); if(!bb||!(bb.g>0)) return first+"\nحابب أسأل على الدهب والسبايك عندكم.";
     if(bb.jewel) return first+"\nعايز أشتري مشغولات عيار "+bb.kar+" في حدود "+nf(bb.g,1)+" جرام.\nممكن أعرف سعر الجرام النهارده، والمصنعية، وإيه القطع المتاحة؟";
     return first+"\nعايز أشتري:\n"+bb.it.map(function(p){ return "- "+(bb.coin?{8:"جنيه دهب",4:"نص جنيه",2:"ربع جنيه"}[p[0]]:"سبيكة "+nf(p[0],2)+" جرام")+" × "+p[1]; }).join("\n")+"\nممكن أعرف سعرها عندكم النهارده، والمصنعية، والكاش باك عند البيع؟"; }
   // الرسالة مكتوبة بالعربي للمحل، ومن غير أي رقم تاني غير رقم المحل نفسه
   function fill(){ Array.prototype.forEach.call(d.querySelectorAll("#d3app [data-n],#d3box [data-n]"),function(e){ var k=e.getAttribute("data-n"); if(e===d.activeElement||k==="msg") return; var v=s[k];
-      if(k==="cash" && v==="") { var r=sellOf(); v=r?nf(r.def,2):""; }
+      if(k==="cash" && v==="") { var r=sellOf(); v=r?String(r.def):""; }
       e.value=v==null?"":v; }); }
   function amap(){ var a=$("amap"); if(a) a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(["محلات دهب",s.area.trim(),s.city,"مصر"].filter(Boolean).join(" ")); }
   function live(){
@@ -3558,7 +3566,10 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     if(view==="details"&&s.op==="sell"){ var w=wNow(), b=brandOf(s.comp); $("cap").textContent=w?bname(w):s.w==="other"?L("اختار الوزن","Choose the weight"):L("لسه ما اخترتش الوزن","No weight chosen yet"); $("cap2").textContent=(b&&s.comp?b.n+" • ":"")+L("عيار 24","24K"); }
     if(view==="details"&&s.op==="buy"){ var fn=$("feen"), fw=$("feew");
       if(fn){ var mine=!!ownFee();
-        if(s.kind==="bar" && !mine){ var BR=E.BARS(), lo=Math.min.apply(null,BR.map(function(r){ return r[1]; })), hi=Math.max.apply(null,BR.map(function(r){ return r[1]; }));
+        var bq=s.kind==="bar"&&!mine?buyOf():null;
+        if(bq&&bq.g>0){ fn.textContent=L("المصنعية: حوالي ","Making: about ")+nf(bq.fee/bq.g)+L(" جنيه للجرام"," EGP per gram");
+          fw.textContent=L("ده متوسط المصنعية والدمغة للقطع اللي فلوسك تجيبها، من جدول شركة ","The average making and hallmark for the pieces your money buys, from the price table of ")+E.bName()+L("، والسبايك الكبيرة مصنعية جرامها أقل. المحل هو اللي بيحدد الرقم النهائي.",". Bigger bars cost less per gram. The shop sets the final figure."); }
+        else if(s.kind==="bar" && !mine){ var BR=E.BARS(), lo=Math.min.apply(null,BR.map(function(r){ return r[1]; })), hi=Math.max.apply(null,BR.map(function(r){ return r[1]; }));
           fn.textContent=L("المصنعية: من ","Making: ")+nf(lo)+L(" لـ "," to ")+nf(hi)+L(" جنيه للجرام حسب الوزن"," EGP per gram, by weight");
           fw.textContent=L("المصنعية هي أجرة تصنيع السبيكة ودمغتها. دي أرقام جدول شركة ","The making charge covers making and hallmarking. These are from the price table of ")+E.bName()+L("، والسبايك الكبيرة مصنعية جرامها أقل. المحل هو اللي بيحدد الرقم النهائي.",". Bigger bars cost less per gram. The shop sets the final figure."); }
         else { fn.textContent=L("المصنعية: حوالي ","Making: about ")+nf(mine?ownFee():FEE[s.kind]||0)+L(" جنيه للجرام"," EGP per gram");
@@ -3581,12 +3592,13 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     if(v==="shop"&&!rehab()){ history.replaceState(null,"","#ask"); v="ask"; }
     if(v==="estimate"){ s.done=true; if(s.op==="sell") ev("ownview"); else { var bq=buyOf(); if(bq&&s.kind==="bar") ev("calc",num(s.budget),bq.g); } }
     if(v==="shop") ev("shop",s.op==="sell"?"sell":"buy");
+    if(v==="ask"&&!askFrom){ askFrom="link"; cntN("ask_open_link"); cntD("ask_open_dev"); }
     if(v!=="details") s.edit=false;
-    view=v; render(); amap();
+    if(v!==view) came=view; view=v; render(); amap();
     if(!first){ scrollTo(0,0); var h1=(v==="type"?box:app).querySelector(v==="type"?"[data-lop]":"h1"); if(h1) try{ h1.focus({preventScroll:true}); }catch(e){} } }
   function go(v){ if(location.hash==="#"+v) route(); else location.hash=v; }
   function clear(){ var er=$("err"); if(er) er.textContent=""; Array.prototype.forEach.call(app.querySelectorAll(".miss"),function(e){ e.classList.remove("miss"); }); }
-  function miss(q,msg){ clear(); var e=app.querySelector(q), er=$("err"); if(!e||!er) return; var w=e.closest(".f,.line")||e.parentElement; w.classList.add("miss"); w.parentNode.insertBefore(er,w.nextSibling); er.textContent=msg; try{ e.focus({preventScroll:true}); w.scrollIntoView({block:"center"}); }catch(x){} }
+  function miss(q,msg){ clear(); var e=app.querySelector(q), er=$("err"); if(!e||!er) return; er.className="err"; var w=e.closest(".f,.line")||e.parentElement; w.classList.add("miss"); w.parentNode.insertBefore(er,w.nextSibling); er.textContent=msg; try{ e.focus({preventScroll:true}); w.scrollIntoView({block:"center"}); }catch(x){} }
   function check(){
     if(s.op==="sell") return !s.comp?miss("#comp",L("اختار الشركة.","Choose the maker.")):!s.w?miss("[data-set=w]",L("اختار وزن السبيكة.","Choose the bar's weight.")):s.w==="other"&&!num(s.other)?miss("#other",L("اختار الوزن.","Choose the weight.")):miss("[data-set=w]",L("الوزن ده مش في جدول الشركة دي. اختار وزن تاني.","This maker has no bar at that weight. Pick another."));
     if(!num(s.budget)) return miss("#budget",L("اكتب معاك كام.","Enter your budget."));
@@ -3607,8 +3619,11 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     var op=view==="ask"?s.aop:s.op;
     G.gLeadX=[nm?"الاسم: "+nm:"", op==="sell"?"عايز يبيع":"عايز يشتري", "من صفحة اطلب أقرب محل"].filter(Boolean).join(" · ");
     ba.value=(s.city+"، "+area).slice(0,40); bp.value=raw; try{ E.nudged(); }catch(x){}
-    bf.dispatchEvent(new Event("submit",{cancelable:true})); G.gLeadX="";
+    G.gLeadCalc=leadCalc(); G.gNoNear=true;
+    try{ bf.dispatchEvent(new Event("submit",{cancelable:true})); }catch(x){} G.gLeadX=""; G.gLeadCalc=""; G.gNoNear=false;
     cntN("ask_send_"+askFrom); askSent=true; render(); var dn=$("adone"); if(dn) try{ dn.focus({preventScroll:true}); dn.scrollIntoView({block:"center"}); }catch(x){} }
+  function leadCalc(){ try{ if(s.op==="sell"){ var v=sellOf(), b=brandOf(s.comp); if(v) return "عنده "+(s.qty>1?s.qty+" × ":"")+"سبيكة "+nf(wNow(),2)+" جرام "+b.n+" = حوالي "+nf(v.total)+" جنيه"; }
+      if(s.op==="buy"&&num(s.budget)){ var q=s.kind?buyOf():quick(); var kn=s.kind==="coin"?"جنيهات دهب":s.kind==="jewel"?"مشغولات عيار "+s.kar:"سبايك"; if(q&&q.g>0) return "حسب "+nf(num(s.budget))+" جنيه = "+nf(q.g,2)+" جرام "+kn; return "معاه "+nf(num(s.budget))+" جنيه"; } }catch(e){} return ""; }
   function openAsk(from){ askFrom=from; askSent=false; askNudged=false; if(from==="est"){ try{ if(G.gBuyTap) G.gBuyTap(); }catch(e){} } cntN("ask_open_"+from); cntD("ask_open_dev"); s.aop=s.op==="sell"?"sell":"buy"; go("ask"); }
 
   /* ===== الضغطات ===== */
@@ -3625,14 +3640,15 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
   d.addEventListener("keydown",function(e){ if(e.key!=="Enter"||!e.target.matches||!e.target.matches("#d3app .money input,#d3box .money input")) return; e.preventDefault(); e.target.blur(); if(e.target.id==="d3hb") qCount(); else { var c=app.querySelector("[data-a=calc]"); if(c) c.click(); } });
   $("d3hb").addEventListener("blur",qCount);
   d.addEventListener("click",function(e){ var t=e.target;
-    var tool=t.closest&&t.closest("#d3app [data-tool]"); if(tool){ var o=$(tool.getAttribute("data-tool")); if(o) o.click(); setTimeout(themeBtn,0); return; }
+    var tool=t.closest&&t.closest("#d3app [data-tool]"); if(tool){ if(tool.getAttribute("data-tool")==="d2lang") try{ sessionStorage.setItem("d3_state",JSON.stringify({s:s,v:view})); }catch(x){} var o=$(tool.getAttribute("data-tool")); if(o) o.click(); setTimeout(themeBtn,0); return; }
+    var t2=t.closest&&t.closest("#d3app [data-tool2]"); if(t2){ var pb=d.querySelector('.d2foot [data-sh="'+t2.getAttribute("data-tool2")+'"]'); if(pb) pb.click(); return; }
     var call=t.closest&&t.closest("#d3app [data-call]"); if(call){ ev("call",call.getAttribute("data-call")); return; }
     var am=t.closest&&t.closest("#amap"); if(am){ cntN("ask_map"); cntD("ask_map_dev"); return; }
     var wa=t.closest&&t.closest("#d3app #wa"); if(wa){ var L3=shops(), x=L3[Math.min(+s.shop||0,L3.length-1)], ta=$("msg"); if(x&&ta) wa.href="https://wa.me/"+x.wa+"?text="+encodeURIComponent(ta.value); return; }
     if(t===mineB||mineB.contains(t)){ once("q1_mine"); ev("ownview"); gone=null; go("mine"); return; }
     var x2=t.closest&&t.closest("#d3app button,#d3app a[data-go],#d3box button,#d3box a[data-a]"); if(!x2) return; var D=x2.dataset;
-    if(D.go){ e.preventDefault(); if(D.go==="type"&&view==="shop") {} gone=null; go(D.go); }
-    else if(D.lop){ s.op=D.lop; s.msg=null; $("d3lerr").textContent=""; ev("pick",D.lop); land(); if(D.lop==="buy") try{ $("d3hb").focus({preventScroll:true}); }catch(x){} }
+    if(D.go){ e.preventDefault(); gone=null; if(x2.classList.contains("o")&&D.go===came&&history.length>1) history.back(); else go(D.go); }
+    else if(D.lop){ if(s.op!==D.lop) ev("pick",D.lop); s.op=D.lop; s.msg=null; $("d3lerr").textContent=""; land(); if(D.lop==="buy") try{ $("d3hb").focus({preventScroll:true}); }catch(x){} }
     else if(D.a==="land"){ var r=rehab(); if(!s.op){ $("d3lerr").textContent=L("اختار عايز تشتري ولا تبيع.","Choose whether you want to buy or sell."); }
       else if(s.op==="sell"){ go("details"); }
       else if(!num(s.budget)){ $("d3lerr").textContent=L("اكتب معاك كام الأول.","Enter how much you have first."); $("d3hb").focus(); }
@@ -3663,11 +3679,11 @@ if (STANDALONE && IOS_ANY && !bars().length && !getJ("gold_calc") && !LS.getItem
     else if(D.a==="again"){ s=Object.assign(s,BLANK); go("type"); }
   });
   // التمن الحي بيوصل بعد ما الصفحة تفتح، فبنحدّث الأرقام لما يوصل أو يتغير
-  var tp=$("tp21"); if(tp) new MutationObserver(function(){ helloSync(); if(view==="type") land(); else if(view!=="ask"&&view!=="shop") { render(); } }).observe(tp,{childList:true,subtree:true,characterData:true});
-  var r0=rehab(), shT=setInterval(function(){ if(rehab()!==r0){ r0=rehab(); if(view==="type") land(); else if(view==="estimate") render(); } },700); setTimeout(function(){ clearInterval(shT); },20000);
-  G.gOwnHook2=function(){ mineSync(); };
-  setInterval(function(){ if(view==="type") mineSync(); },3000);
+  var tp=$("tp21"); if(tp) new MutationObserver(function(){ helloSync(); if(view==="type") land(); else if(view==="details") live(); else if(view!=="ask"&&view!=="shop") render(); }).observe(tp,{childList:true,subtree:true,characterData:true});
+  var r0=rehab(), shT=setInterval(function(){ if(rehab()!==r0){ r0=rehab(); if(view==="type") land(); else if(view==="estimate") render(); } },700); setTimeout(function(){ clearInterval(shT); },60000);
+  var oh=G.gOwnHook; G.gOwnHook=function(){ try{ if(oh) oh(); }catch(e){} mineSync(); };
   addEventListener("hashchange",function(){ route(); });
+  try{ var sv=JSON.parse(sessionStorage.getItem("d3_state")||"null"); sessionStorage.removeItem("d3_state"); if(sv&&sv.s) s=Object.assign(s,sv.s); }catch(e){}
   helloSync(); land(); route(true);
 })();
 </script>
